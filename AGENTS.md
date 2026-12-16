@@ -15,3 +15,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## قواعد المشروع (منصة مصنع الحقائب التربوية)
+- الملفات الأصلية لا تُعدَّل ولا تُحذف أبداً (trigger `forbid_change` + RLS). النسخة الجديدة سجل جديد يشير إلى السابق عبر `supersedes`.
+- الذكاء الاصطناعي يكتب في `ai_suggestions` فقط، والقرار للمالكة.
+- اختبار الترحيلات محلياً: `supabase/tests/stub_supabase.sql` ثم الترحيلات ثم `supabase/tests/phase1_protection_test.sql`.
