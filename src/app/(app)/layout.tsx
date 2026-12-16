@@ -9,6 +9,7 @@ async function UserNav() {
   return (
     <>
       {isAdmin && <Link className="rounded-lg px-3 py-2 hover:bg-stone-100" href="/bags/new">حقيبة جديدة</Link>}
+      {s.roles.includes("owner") && <Link className="rounded-lg px-3 py-2 hover:bg-stone-100" href="/admin/users">المستخدمون والأدوار</Link>}
       <div className="mt-8 border-t border-stone-200 pt-4 text-sm">
         <div className="font-medium">{s.displayName || s.email}</div>
         <div className="text-stone-500">{s.roles.map((r) => roleLabel[r]).join("، ")}</div>
@@ -28,6 +29,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         <nav className="flex flex-col gap-1 text-stone-700">
           <Link className="rounded-lg px-3 py-2 hover:bg-stone-100" href="/dashboard">لوحة التحكم</Link>
           <Link className="rounded-lg px-3 py-2 hover:bg-stone-100" href="/bags">المكتبة المركزية</Link>
+          <Link className="rounded-lg px-3 py-2 hover:bg-stone-100" href="/projects">المشاريع</Link>
           <Suspense fallback={null}><UserNav /></Suspense>
         </nav>
       </aside>
