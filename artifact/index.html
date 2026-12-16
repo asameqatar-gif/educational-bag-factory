@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مصنع الحقائب التربوية</title>
+<meta name="claude:search" content="منصة عربية لإدارة الحقائب التربوية الأصلية وصناعة منتجات مشتقة منها. ترفع المالكة ملفات PDF فيُستخرج نصها العربي للمراجعة، ويحلل Claude الحقيبة ويقترح وسوماً وقيماً، ويبني منتجو المحتوى مشاريع تسحب الأنشطة من الأصل كإشارات محمية مع إصدارات ومقارنة. واجهة عربية من اليمين لليسار بألوان التيل والرمل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#0d1f1e);--card:light-dark(#fff,#132a28);--ink:light-dark(#14211f,#e8efe9);--mute:light-dark(#5d6b67,#9db0aa);--line:light-dark(#e3ddd0,#24403d);--brand:#0f766e;--brand2:light-dark(#0b5d57,#5fd1c4);--sand:light-dark(#efe6d3,#1b3532);--acc:#c2410c;--amb:light-dark(#fdf3dc,#3a2f12);--ambl:light-dark(#e9b949,#a4802a);--red:light-dark(#fde8e6,#3d1c1a);--vio:light-dark(#efe9fb,#28214a);--viol:#7c5cd6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--brand2)}
+header.top{background:var(--brand);color:#fff}
+.bar{max-width:1240px;margin:auto;padding:12px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:700;font-size:20px;display:flex;gap:10px;align-items:center}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav.tabs a{color:#e6fffb;text-decoration:none;padding:8px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+nav.tabs a.on{background:rgba(255,255,255,.16);color:#fff;font-weight:500}
+.who{font-size:13px;opacity:.9}
+main{max-width:1240px;margin:auto;padding:20px 16px 60px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+h2{font-size:20px;margin:0 0 8px}
+h3{font-size:16px;margin:12px 0 6px}
+.mute{color:var(--mute)}.sm{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.cols{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.cols.side{grid-template-columns:minmax(0,1fr) 300px}.cols.two{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.ghost{background:transparent;color:var(--brand2);border-color:var(--line)}
+button.link{background:none;border:0;color:var(--brand2);padding:4px 6px;min-height:32px;text-decoration:underline}
+button.danger{color:#b91c1c}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--ambl);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+label.f{display:block;margin-bottom:12px}label.f span{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+.chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--sand);margin:2px}
+.chip.t{background:light-dark(#d9f2ee,#123b37);color:var(--brand2)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.hero{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-items:center;margin-bottom:18px}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.stat b{display:block;font-size:30px;color:var(--brand2);line-height:1.1}
+.note{background:var(--amb);border-radius:10px;padding:10px 14px;font-size:14px}
+.err{background:var(--red);border-radius:10px;padding:10px 14px;font-size:14px}
+.list>li{padding:8px 0;border-bottom:1px solid var(--line)}
+ul.list{list-style:none;margin:0;padding:0}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start}
+.scroll{overflow-x:auto}
+.ln{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1px solid transparent;margin:3px 0}
+.ln .tx{flex:1;white-space:pre-wrap;line-height:2}
+.ln.prot{background:var(--amb);border-color:var(--ambl)}
+.ln.low{background:var(--red)}
+.ln.rev .tx{}
+.tag{font-size:12px;padding:1px 6px;border-radius:6px;background:var(--sand);white-space:nowrap}
+.blk{position:relative;margin:8px 0;border-radius:10px}
+.blk .tools{display:flex;gap:2px;flex-wrap:wrap;font-size:13px;opacity:.85}
+.blk.ref{border-inline-start:4px solid var(--brand);background:light-dark(#e9f6f3,#10302d);padding:8px 12px}
+.blk.ref.prot{border-color:var(--ambl);background:var(--amb)}
+.blk.copy{border:1px dashed var(--viol);padding:8px 12px}
+.blk .meta{font-size:12px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ed{outline:none;white-space:pre-wrap;line-height:2;padding:4px 6px;border-radius:8px;min-height:1.8em}
+.ed:empty::before{content:attr(data-ph);color:var(--mute)}
+.blk.h .ed{font-size:22px;font-weight:700}
+.blk.li .ed::before{content:"• ";color:var(--brand2)}
+.ins{background:light-dark(#d1fae5,#14532d)}.del{background:light-dark(#fee2e2,#7f1d1d);text-decoration:line-through}
+.tree ul{list-style:none;margin:0;padding-inline-start:18px;border-inline-start:1px solid var(--line)}
+.tree>ul{border:0;padding:0}
+.k{font-size:12px;padding:1px 6px;border-radius:6px}
+.k.unit{background:#ccfbf1;color:#115e59}.k.lesson{background:#e0f2fe;color:#075985}.k.objective{background:#fef3c7;color:#92400e}.k.activity{background:#ede9fe;color:#5b21b6}.k.output{background:#d1fae5;color:#065f46}.k.assessment{background:#ffe4e6;color:#9f1239}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog form{padding:20px}
+.prog{height:8px;background:var(--sand);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--brand)}
+.illus{width:100%;height:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="24" height="18" rx="4" fill="#f6e7c1"/><path d="M11 9V7a5 5 0 0 1 10 0v2" stroke="#f6e7c1" stroke-width="2.4" fill="none"/><rect x="4" y="14" width="24" height="3" fill="#e9b949"/></svg>مصنع الحقائب التربوية</div>
+  <nav class="tabs" id="tabs"></nav>
+  <div class="who" id="who">جارٍ الاتصال...</div>
+</div></header>
+<main id="main"><p class="mute">جارٍ التحميل...</p></main>
+<dialog id="dlg"><form method="dialog" id="dlgf"></form></dialog>
+<script>
+{
+/* ============ أدوات عامة ============ */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const rid = () => (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, "").slice(0, 16) : Math.random().toString(36).slice(2, 18));
+const now = () => Date.now();
+const fmtDate = t => t ? new Date(t).toLocaleDateString("ar", { day: "numeric", month: "long", year: "numeric" }) : "";
+const fmtBytes = n => n < 1048576 ? Math.round(n / 1024) + " ك.ب" : (n / 1048576).toFixed(1) + " م.ب";
+const arNorm = t => String(t || "").replace(/[ً-ْـٰ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase();
+const S = { db: null, user: null, assets: null, sample: null, uid: null, owner: false, admin: false, canWrite: true, ready: false,
+  bags: [], files: [], sugg: [], index: [], myProjects: [], pages: {}, audit: [], err: "" };
+const AGES = ["رياض الأطفال", "الابتدائية (١-٣)", "الابتدائية (٤-٦)", "الإعدادية", "الثانوية", "المربون وأولياء الأمور"];
+const TYPE_L = { heading: "عنوان", paragraph: "فقرة", verse: "آية", hadith: "حديث", quote: "اقتباس", reference: "مرجع" };
+const KIND_L = { unit: "وحدة", lesson: "درس", objective: "هدف", activity: "نشاط", output: "مخرج", assessment: "تقويم" };
+const CHILD = { root: ["unit"], unit: ["lesson", "objective"], lesson: ["objective", "activity", "output", "assessment"] };
+const REL = { activity: "يتحقق عبر", output: "يظهر في", assessment: "يُقاس بـ" };
+const STATUS_L = { draft: "مسودة", in_review: "قيد المراجعة", needs_changes: "يحتاج إلى تعديل", approved: "معتمد", rejected: "مرفوض" };
+
+/* ============ الحوار (بديل prompt وconfirm) ============ */
+function ask(title, fields, okLabel = "حفظ") {
+  return new Promise(res => {
+    const d = $("#dlg"), f = $("#dlgf");
+    f.innerHTML = `<h2>${esc(title)}</h2>` + fields.map((x, i) => x.type === "info" ? `<p>${esc(x.text)}</p>` :
+      `<label class="f"><span>${esc(x.label)}</span>${x.type === "textarea" ? `<textarea id="dq${i}" rows="4">${esc(x.value || "")}</textarea>` :
+        x.type === "select" ? `<select id="dq${i}">${x.options.map(o => `<option value="${esc(o[0])}">${esc(o[1])}</option>`).join("")}</select>` :
+          `<input id="dq${i}" value="${esc(x.value || "")}">`}</label>`).join("") +
+      `<div class="row"><button value="ok" id="dqok">${esc(okLabel)}</button><button value="cancel" class="ghost" formnovalidate>إلغاء</button></div>`;
+    d.onclose = () => res(d.returnValue === "ok" ? fields.map((x, i) => x.type === "info" ? null : $("#dq" + i).value) : null);
+    d.returnValue = ""; d.showModal(); setTimeout(() => (f.querySelector("input,textarea,select") || $("#dqok")).focus(), 30);
+  });
+}
+const confirmAsk = async (text, ok = "تأكيد") => (await ask(text, [{ type: "info", text: "" }], ok)) !== null;
+
+/* ============ الاتصال بالقدرات ============ */
+async function boot() {
+  route(); // ارسم الهيكل فوراً
+  const C = window.claude;
+  if (!C?.use) { S.err = "هذه الصفحة تحتاج أن تُفتح في Claude ليعمل الحفظ المشترك."; render(); return; }
+  if (!crypto.subtle) { S.err = "المتصفح لا يدعم حساب البصمة في هذا السياق."; }
+  const timer = setTimeout(() => { if (!S.ready) { S.err = "تعذّر الوصول إلى قاعدة البيانات بعد. تأكدي من تسجيل الدخول."; render(); } }, 12000);
+  const [db, user] = await Promise.all([C.use("db"), C.use("user")]);
+  S.db = db; S.user = user;
+  if (user) {
+    S.owner = (await user.isOwner()) ?? false;
+    S.admin = S.owner || ((await user.canEdit()) ?? false);
+    S.uid = await user.id();
+    const w = await user.can("data.write"); S.canWrite = w !== false;
+    try { const me = await user.me(); S.meName = me?.name || ""; } catch { }
+  }
+  C.use("assets").then(a => { S.assets = a; render(); });
+  C.use("sample").then(s => { S.sample = s; render(); });
+  if (!db) { clearTimeout(timer); S.err = "قاعدة البيانات غير متاحة في هذا العرض. سجّلي الدخول إلى Claude ثم أعيدي فتح الصفحة."; render(); return; }
+  const onErr = e => { S.err = "انقطع الاتصال بالبيانات: " + (e?.message || ""); render(); };
+  db.collection("bags").onSnapshot(s => { clearTimeout(timer); S.ready = true; S.bags = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); render(); }, onErr);
+  db.collection("files").onSnapshot(s => { S.files = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }, onErr);
+  db.collection("projectsIndex").onSnapshot(s => { S.index = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }, onErr);
+  if (S.admin) {
+    db.collection("suggestions").onSnapshot(s => { S.sugg = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }, onErr);
+    db.collection("audit").orderBy("at", "desc").limit(30).onSnapshot(s => { S.audit = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }, () => { });
+  }
+}
+async function log(action, detail = {}) {
+  if (!S.db) return;
+  try { await S.db.collection("audit").add({ action, detail, at: now(), by: S.uid || "" }); } catch { }
+}
+
+/* ============ التنقل ============ */
+const VIEWS = { home: "الرئيسية", library: "المكتبة", projects: "المشاريع" };
+function route() {
+  const h = location.hash.slice(1) || "home";
+  S.route = h; render();
+}
+addEventListener("hashchange", route);
+const go = h => { location.hash = h; };
+
+function render() {
+  const h = S.route || "home";
+  const base = h.split("-")[0];
+  $("#tabs").innerHTML = Object.entries(VIEWS).map(([k, v]) => `<a href="#${k}" class="${base === k || (k === "library" && ["bag", "review"].includes(base)) || (k === "projects" && ["project", "doc", "compare"].includes(base)) ? "on" : ""}">${v}</a>`).join("");
+  $("#who").textContent = S.user ? `${S.meName || "مرحباً"} · ${S.owner ? "المالكة" : S.admin ? "مشرف" : S.canWrite ? "منتج محتوى" : "مشاهد"}` : S.err ? "غير متصل" : "جارٍ الاتصال...";
+  if (S.editing && base === "doc") return; // لا نعيد رسم المحرر أثناء الكتابة
+  const m = $("#main");
+  const err = S.err ? `<p class="err">${esc(S.err)}</p>` : "";
+  try {
+    if (base === "home") m.innerHTML = err + vHome();
+    else if (base === "library") m.innerHTML = err + vLibrary();
+    else if (base === "bag") { if (S.upl && S.uplBag !== h.slice(4)) S.upl = null; S.uplBag = h.slice(4); m.innerHTML = err + vBag(h.slice(4)); }
+    else if (base === "review") vReview(h.slice(7));
+    else if (base === "projects") m.innerHTML = err + vProjects();
+    else if (base === "project") vProject(h.slice(8));
+    else if (base === "doc") vDoc(h.slice(4));
+    else if (base === "compare") vCompare(h.slice(8));
+    else m.innerHTML = err + vHome();
+  } catch (e) { m.innerHTML = `<p class="err">خطأ في العرض: ${esc(e.message)}</p>`; }
+}
+
+/* ============ الرئيسية ============ */
+function vHome() {
+  const files = S.files.length, lines = S.files.reduce((n, f) => n + (f.stats?.lines || 0), 0);
+  const prot = S.files.reduce((n, f) => n + (f.stats?.prot || 0), 0);
+  const pend = S.sugg.filter(s => s.status === "pending").length;
+  return `<section class="hero">
+    <div>
+      <h1>الأصل محفوظ كما هو، والإبداع يُبنى فوقه</h1>
+      <p class="mute">ترفع المالكة الحقائب الأصلية فتُحفظ ببصمتها ولا تُعدَّل. يُستخرج نصها العربي للمراجعة، ويقترح Claude وسومها وقيمها، ويبني منتجو المحتوى مشاريع تسحب الأنشطة من الأصل كإشارات محمية.</p>
+      <div class="stats">
+        <div class="card stat"><b>${S.bags.length}</b>حقيبة</div>
+        <div class="card stat"><b>${files}</b>ملف أصلي</div>
+        <div class="card stat"><b>${lines}</b>سطر مستخرج</div>
+        <div class="card stat"><b>${prot}</b>نص محمي</div>
+        ${S.admin ? `<div class="card stat"><b>${pend}</b>اقتراح بانتظار القرار</div>` : `<div class="card stat"><b>${S.index.length}</b>مشروع</div>`}
+      </div>
+      <div class="row" style="margin-top:14px"><a class="btn" href="#library">المكتبة المركزية</a><a class="btn ghost" style="background:transparent;color:var(--brand2);border-color:var(--line)" href="#projects">المشاريع</a></div>
+    </div>
+    <svg class="illus" viewBox="0 0 520 330" role="img" aria-label="حقيبة أصلية مقفلة تخرج منها بطاقات نشاط مشتقة">
+      <rect x="0" y="0" width="520" height="330" rx="22" fill="#0f766e"/>
+      <circle cx="430" cy="70" r="90" fill="#13877e"/>
+      <rect x="60" y="120" width="210" height="150" rx="22" fill="#f6e7c1"/>
+      <path d="M120 120v-22a45 45 0 0 1 90 0v22" stroke="#f6e7c1" stroke-width="14" fill="none"/>
+      <rect x="60" y="170" width="210" height="18" fill="#e9b949"/>
+      <rect x="142" y="160" width="46" height="40" rx="8" fill="#0b5d57"/><circle cx="165" cy="176" r="6" fill="#f6e7c1"/><rect x="162" y="178" width="6" height="12" fill="#f6e7c1"/>
+      <text x="165" y="240" text-anchor="middle" font-size="20" fill="#0b5d57" font-family="IBM Plex Sans Arabic" font-weight="700">الأصل</text>
+      <g transform="rotate(-8 360 150)"><rect x="300" y="100" width="150" height="96" rx="14" fill="#fff"/><rect x="316" y="118" width="80" height="10" rx="5" fill="#0f766e"/><rect x="316" y="138" width="118" height="8" rx="4" fill="#d9d2c3"/><rect x="316" y="154" width="100" height="8" rx="4" fill="#d9d2c3"/><rect x="316" y="172" width="54" height="12" rx="6" fill="#e9b949"/></g>
+      <g transform="rotate(6 380 240)"><rect x="318" y="196" width="150" height="96" rx="14" fill="#fdf3dc"/><rect x="334" y="214" width="70" height="10" rx="5" fill="#c2410c"/><rect x="334" y="234" width="118" height="8" rx="4" fill="#e3d3ad"/><rect x="334" y="250" width="90" height="8" rx="4" fill="#e3d3ad"/></g>
+      <path d="M272 190 C 290 175, 296 165, 300 150" stroke="#f6e7c1" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+      <path d="M272 215 C 296 222, 306 232, 318 240" stroke="#f6e7c1" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+      <text x="380" y="316" text-anchor="middle" font-size="15" fill="#e6fffb" font-family="IBM Plex Sans Arabic">منتجات مشتقة مرتبطة بالأصل</text>
+    </svg>
+  </section>
+  ${S.admin && S.audit.length ? `<section class="card"><h2>آخر العمليات</h2><ul class="list">${S.audit.slice(0, 10).map(a => `<li class="row"><span>${esc(AUD[a.action] || a.action)}${a.detail?.name ? ": " + esc(a.detail.name) : ""}</span><span class="sp"></span><span class="mute sm">${esc(new Date(a.at).toLocaleString("ar"))}</span></li>`).join("")}</ul></section>` : ""}
+  <p class="mute sm" style="margin-top:18px">نسخة تجريبية تعمل داخل Claude. الحماية هنا تفرضها الواجهة وقواعد الصلاحيات؛ الحماية الكاملة على مستوى قاعدة البيانات في نسخة المنصة الكاملة.</p>`;
+}
+const AUD = { create_bag: "إنشاء حقيبة", upload_original: "رفع ملف أصلي", extract: "استخراج نص", confirm_line: "تأكيد مطابقة سطر", correct_line: "تصحيح سطر", ai_analysis: "تحليل بالذكاء الاصطناعي", accept_suggestion: "قبول اقتراح", reject_suggestion: "رفض اقتراح", create_project: "إنشاء مشروع", save_version: "حفظ إصدار" };
+
+/* ============ المكتبة ============ */
+function vLibrary() {
+  const q = S.q || "";
+  const nq = arNorm(q);
+  const bags = S.bags.filter(b => !nq || arNorm(b.title + " " + (b.desc || "") + " " + (b.tags || []).join(" ")).includes(nq));
+  const hits = nq ? searchPages(nq) : [];
+  return `<div class="row"><h1>المكتبة المركزية</h1><span class="sp"></span>${S.owner ? `<button data-a="newBag">حقيبة جديدة</button>` : ""}</div>
+  <p class="mute">رفع الحقائب الأصلية للمالكة فقط. الجميع يتصفح ويبحث.</p>
+  <form class="row" data-a="search" style="margin:12px 0"><input id="q" value="${esc(q)}" placeholder="ابحثي في العناوين والوسوم ونصوص الملفات (يتجاهل التشكيل)"><button>بحث</button></form>
+  ${!S.ready && !S.err ? `<p class="mute">جارٍ التحميل...</p>` : ""}
+  <div class="grid">${bags.map(b => `<a class="card" href="#bag-${esc(b.id)}" style="text-decoration:none;color:inherit">
+    <h2>${esc(b.title)}</h2><p class="mute sm" style="margin:0 0 8px">${esc(b.desc || "بدون وصف")}</p>
+    <div>${(b.ages || []).map(a => `<span class="chip">${esc(a)}</span>`).join("")}${(b.tags || []).map(t => `<span class="chip t">${esc(t)}</span>`).join("")}</div>
+    <p class="sm mute" style="margin:8px 0 0">${S.files.filter(f => f.bagId === b.id).length} ملف</p></a>`).join("") || (S.ready ? `<p class="mute">لا توجد حقائب${q ? " مطابقة" : " بعد"}.</p>` : "")}</div>
+  ${nq ? `<section class="card" style="margin-top:16px"><h2>داخل نصوص الملفات</h2>${hits.length ? `<ul class="list">${hits.slice(0, 40).map(h => `<li><a href="#review-${esc(h.fileId)}">${esc(h.name)}</a> <span class="mute sm">صفحة ${h.page}</span><div>${esc(h.text)}</div></li>`).join("")}</ul>` : `<p class="mute">لا نتائج في الملفات المحمّلة. افتحي الحقيبة لتحميل نصوصها ثم ابحثي.</p>`}</section>` : ""}`;
+}
+function searchPages(nq) {
+  const out = [];
+  for (const [fid, pages] of Object.entries(S.pages)) {
+    const f = S.files.find(x => x.id === fid); if (!f) continue;
+    for (const p of pages) for (const l of p.lines) if (arNorm(l.t).includes(nq)) out.push({ fileId: fid, name: f.name, page: p.page, text: l.t });
+  }
+  return out;
+}
+async function loadAllPages() {
+  if (!S.db) return;
+  const s = await S.db.collection("pages").get();
+  const by = {};
+  for (const d of s.docs) { const v = d.data(); (by[v.fileId] = by[v.fileId] || []).push({ id: d.id, ...v }); }
+  for (const k in by) S.pages[k] = by[k].sort((a, b) => a.page - b.page);
+}
+
+/* ============ الحقيبة ============ */
+function vBag(id) {
+  const b = S.bags.find(x => x.id === id);
+  if (!b) return S.ready ? `<p>الحقيبة غير موجودة.</p>` : `<p class="mute">جارٍ التحميل...</p>`;
+  const files = S.files.filter(f => f.bagId === id).sort((a, c) => (a.folder + a.name).localeCompare(c.folder + c.name, "ar"));
+  const groups = {};
+  for (const f of files) (groups[f.folder || "الجذر"] = groups[f.folder || "الجذر"] || []).push(f);
+  const sugg = S.sugg.filter(s => s.bagId === id && s.status === "pending");
+  return `<p><a href="#library">← المكتبة</a></p>
+  <div class="row"><h1>${esc(b.title)}</h1><span class="sp"></span>${S.owner ? `<button class="ghost" data-a="editBag" data-id="${esc(id)}">تعديل البيانات</button>` : ""}</div>
+  <p class="mute">${esc(b.desc || "")}</p>
+  <div>${(b.ages || []).map(a => `<span class="chip">${esc(a)}</span>`).join("")}${(b.tags || []).map(t => `<span class="chip t">${esc(t)}</span>`).join("")}</div>
+  <div class="cols two" style="margin-top:16px">
+  <div>
+    ${S.owner ? `<section class="card" style="margin-bottom:16px"><h2>رفع ملفات أصلية</h2>
+      <p class="mute sm">يُحفظ الملف كما هو مع بصمة SHA-256، ويُستخرج نص PDF العربي تلقائياً داخل المتصفح. رفع مجلد كامل يحفظ بنيته (المراحل والأسابيع). الحد 32 م.ب للملف.</p>
+      ${S.assets ? `<div class="row"><button data-a="pick" data-id="${esc(id)}">اختيار ملفات</button><button class="ghost" data-a="pickDir" data-id="${esc(id)}">رفع مجلد كامل</button></div>` : `<p class="note">الرفع متاح لصاحبة الصفحة ومحرريها فقط.</p>`}
+      <input type="file" id="fpick" multiple hidden accept=".pdf,image/*,.txt,.md"><input type="file" id="dpick" multiple hidden webkitdirectory>
+      <div id="upl">${uplHtml()}</div></section>` : ""}
+    <section class="card"><h2>الملفات الأصلية (${files.length})</h2>
+      <p class="mute sm">الأصل لا يُعدَّل ولا يُحذف من هذه الواجهة. البصمة تثبت أنه لم يتغير.</p>
+      ${Object.entries(groups).map(([g, list]) => `<h3>📁 ${esc(g)}</h3><div class="scroll"><table><tbody>${list.map(f => `<tr>
+        <td>${esc(f.name)}</td><td class="mute">${fmtBytes(f.size || 0)}</td>
+        <td class="mute sm" dir="ltr" title="${esc(f.sha256)}">${esc((f.sha256 || "").slice(0, 10))}…</td>
+        <td class="sm">${f.status === "extracted" ? `${f.stats?.lines || 0} سطر${f.stats?.low ? ` · <span style="color:#b91c1c">${f.stats.low} يحتاج مراجعة</span>` : ""}` : esc(f.status === "processing" ? "جارٍ الاستخراج..." : f.status === "stored" ? "محفوظ (بلا استخراج)" : f.status || "")}</td>
+        <td><a href="#review-${esc(f.id)}">${S.owner ? "مراجعة النص" : "قراءة النص"}</a>${f.assetId ? ` · <a href="/_blob/${esc(f.assetId)}" target="_blank" rel="noopener">فتح الأصل</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`).join("") || `<p class="mute">لا توجد ملفات بعد.</p>`}
+    </section>
+  </div>
+  <div>
+    ${S.admin ? `<section class="card"><h2>اقتراحات الذكاء الاصطناعي</h2>
+      <p class="mute sm">يقرأ Claude النص المستخرج ويقترح بيانات للفهرسة فقط. لا يُطبَّق شيء إلا بقبولك، ولا يمسّ أي اقتراح نصّ الأصل.</p>
+      ${S.sample ? `<button data-a="analyze" data-id="${esc(id)}" ${S.analyzing ? "disabled" : ""}>${S.analyzing ? "يحلّل Claude الحقيبة..." : "تحليل الحقيبة"}</button>` : `<p class="note">التحليل يحتاج إذن Claude في هذه الصفحة.</p>`}
+      ${S.aiErr ? `<p class="err">${esc(S.aiErr)}</p>` : ""}
+      <ul class="list" style="margin-top:10px">${sugg.map(s => `<li><span class="tag">${esc(SK[s.kind] || s.kind)}</span> ${esc(descSugg(s))}
+        <div class="row"><button class="link" data-a="sugg" data-id="${esc(s.id)}" data-ok="1">${["tag", "value", "age_group", "summary"].includes(s.kind) ? "قبول وتطبيق" : "قبول"}</button><button class="link" data-a="sugg" data-id="${esc(s.id)}" data-ok="0">رفض</button></div></li>`).join("") || `<li class="mute sm">لا توجد اقتراحات بانتظار قرارك.</li>`}</ul>
+    </section>` : ""}
+    <section class="card" style="margin-top:16px"><h2>اصنعي منتجاً من هذه الحقيبة</h2><p class="mute sm">مشروع جديد يسحب الأنشطة من الأصل كإشارات دون نسخها.</p>
+    ${S.canWrite && S.uid ? `<button data-a="newProject" data-bag="${esc(id)}">مشروع جديد</button>` : `<p class="note">إنشاء المشاريع لمن لديه صلاحية المساهمة في الصفحة.</p>`}</section>
+  </div></div>`;
+}
+const SK = { summary: "ملخص", value: "قيمة تربوية", tag: "وسم", age_group: "فئة عمرية", activity: "نشاط" };
+function descSugg(s) {
+  const p = s.payload || {};
+  if (s.kind === "summary") return p.text;
+  if (s.kind === "activity") return `${p.type || ""}: ${p.title || ""}${p.page ? ` (ص${p.page})` : ""}`;
+  if (s.kind === "value" && p.pages?.length) return `${p.label} (ص${p.pages.join("، ")})`;
+  return p.label;
+}
+
+/* ============ الرفع والاستخراج ============ */
+async function sha256(buf) { return [...new Uint8Array(await crypto.subtle.digest("SHA-256", buf))].map(b => b.toString(16).padStart(2, "0")).join(""); }
+function loadScript(src) { return new Promise((r, j) => { const s = document.createElement("script"); s.src = src; s.onload = r; s.onerror = () => j(new Error("تعذّر تحميل " + src)); document.head.append(s); }); }
+async function pdfLib() {
+  if (window.pdfjsLib) return window.pdfjsLib;
+  const v = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+  await loadScript(v + "pdf.worker.min.js"); // يعمل في الخيط الرئيسي لأن عمّال المواقع الأخرى محجوبون
+  await loadScript(v + "pdf.min.js");
+  return window.pdfjsLib;
+}
+const MARKS_ONLY = /^[ً-ٰٟۖ-ۭ\s]+$/;
+const MIR = { "(": ")", ")": "(", "[": "]", "]": "[", "«": "»", "»": "«", "﴾": "﴿", "﴿": "﴾" };
+const normForms = s => s.replace(/[ﭐ-﷿ﹰ-﻿]/g, c => c === "ﷺ" || c === "ﷻ" ? c : c === "ﷲ" ? "الله" : c.normalize("NFKC"));
+function lineSegments(items) {
+  // يبني السطر من اليمين لليسار حسب موضع كل حرف، فيتفادى انعكاس رباط «لا» وترتيب العرض البصري
+  const arabic = /[؀-ۿﭐ-﻿]/.test(items.map(i => i.s).join(""));
+  const base = items.filter(i => !MARKS_ONLY.test(i.s)), marks = items.filter(i => MARKS_ONLY.test(i.s) && i.s.trim());
+  base.sort((a, b) => (b.x + b.w) - (a.x + a.w));
+  for (const m of marks) { const c = m.x + m.w / 2; let best = null, bd = 1e9; for (const b of base) { const d = c < b.x ? b.x - c : c > b.x + b.w ? c - b.x - b.w : 0; if (d < bd) { bd = d; best = b; } } if (best) best.m = (best.m || "") + m.s.trim(); }
+  const segs = []; let out = "", prev = null;
+  for (const b of base) {
+    if (prev) { const gap = prev.x - (b.x + b.w); if (gap > b.h * 2.2) { segs.push(out); out = ""; } else if (gap > Math.max(0.8, b.h * 0.12) && !out.endsWith(" ") && !b.s.startsWith(" ")) out += " "; }
+    let s = b.s; if (arabic && s.length === 1 && MIR[s]) s = MIR[s];
+    out += s + (b.m || ""); prev = b;
+  }
+  segs.push(out);
+  return segs.map(o => normForms(o).replace(/ملسو هيلع هللا ىلص/g, "ﷺ").replace(/\u0000/g, "").replace(/ +([ً-ْ])/g, "$1").replace(/\s+/g, " ").trim()).filter(Boolean);
+}
+const GARBLED = /(?:[ً-ْۖ-ۭ]\s*){3,}/;
+function classify(t) {
+  if (/^\s*\[[^\]]{2,40}:\s*[\d٠-٩]+(?:\s*[-–]\s*[\d٠-٩]+)?\]\s*$/.test(t)) return ["reference", true];
+  if (/[﴾﴿]|قال تعالى|قوله تعالى/.test(t)) return ["verse", true];
+  if (/قال رسول الله|قال النبي|عن النبي|رواه (البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه|أحمد)/.test(t)) return ["hadith", true];
+  if (/«[^»]{8,}»/.test(t)) return ["quote", true];
+  if (t.length <= 40 && !/[.،؛؟!]$/.test(t)) return ["heading", false];
+  return ["paragraph", false];
+}
+async function extractPdf(buf, onProg) {
+  const lib = await pdfLib();
+  const doc = await lib.getDocument({ data: buf }).promise;
+  const pages = [];
+  for (let pn = 1; pn <= doc.numPages; pn++) {
+    const tc = await (await doc.getPage(pn)).getTextContent();
+    const rows = [];
+    for (const it of tc.items) {
+      if (!it.str) continue;
+      const y = it.transform[5], x = it.transform[4], h = it.height || Math.abs(it.transform[3]) || 10;
+      let r = rows.find(r => Math.abs(r.y - y) < Math.max(2.5, h * 0.45)); if (!r) rows.push(r = { y, items: [] });
+      r.items.push({ x, w: it.width, h, s: it.str.replace(/[‎‏‪-‮]/g, "") });
+    }
+    rows.sort((a, b) => b.y - a.y);
+    const lines = [];
+    for (const r of rows) for (const t of lineSegments(r.items)) {
+      const [type, prot] = classify(t), garbled = GARBLED.test(t);
+      lines.push({ id: rid().slice(0, 8), t, type, p: prot, c: garbled ? 0.2 : 0.9, r: false });
+    }
+    pages.push({ page: pn, lines });
+    onProg?.(pn, doc.numPages);
+  }
+  return pages;
+}
+const uplHtml = () => S.upl ? `<ul class="list sm" style="margin-top:10px">${S.upl.map(s => `<li class="row"><span>${esc(s.name)}</span><span class="sp"></span><span class="${s.bad ? "" : "mute"}" style="${s.bad ? "color:#b91c1c" : ""}">${esc(s.msg)}</span></li>`).join("")}</ul>` : "";
+async function uploadFiles(bagId, fileList) {
+  const files = [...fileList].filter(f => !f.name.startsWith("."));
+  const st = S.upl = files.map(f => ({ name: (f.webkitRelativePath || f.name), msg: "بالانتظار" }));
+  const draw = () => { const box = $("#upl"); if (box) box.innerHTML = uplHtml(); };
+  draw();
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i], s = st[i];
+    try {
+      s.msg = "حساب البصمة..."; draw();
+      const buf = await f.arrayBuffer(); const hash = await sha256(buf);
+      if (S.files.some(x => x.bagId === bagId && x.sha256 === hash)) { s.msg = "موجود مسبقاً بنفس البصمة، تم تخطيه"; draw(); continue; }
+      s.msg = "رفع الأصل..."; draw();
+      const type = f.type || (f.name.endsWith(".pdf") ? "application/pdf" : "application/octet-stream");
+      const a = await S.assets.upload(new Blob([buf], { type }));
+      const folder = (f.webkitRelativePath || "").split("/").slice(0, -1).join("/");
+      const ref = S.db.collection("files").doc();
+      const isPdf = type === "application/pdf";
+      await ref.set({ bagId, folder, name: f.name, size: f.size, type, sha256: hash, assetId: a.id, status: isPdf ? "processing" : "stored", createdAt: now(), by: S.uid || "" });
+      await log("upload_original", { name: f.name, sha256: hash });
+      if (isPdf) {
+        const pages = await extractPdf(buf.slice(0), (p, n) => { s.msg = `استخراج النص: صفحة ${p} من ${n}`; draw(); });
+        for (const p of pages) await S.db.doc(`pages/${ref.id}-${p.page}`).set({ fileId: ref.id, bagId, page: p.page, lines: p.lines });
+        const all = pages.flatMap(p => p.lines);
+        await ref.update({ status: "extracted", pages: pages.length, stats: { lines: all.length, prot: all.filter(l => l.p).length, low: all.filter(l => l.c < 0.5).length, reviewed: 0 } });
+        S.pages[ref.id] = pages.map(p => ({ id: `${ref.id}-${p.page}`, fileId: ref.id, ...p }));
+        await log("extract", { name: f.name, lines: all.length });
+        s.msg = `✓ حُفظ واستُخرج ${all.length} سطراً`;
+      } else s.msg = "✓ حُفظ كأصل محمي";
+      draw();
+    } catch (e) { s.msg = "تعذّر: " + (e.message || e.code || e); s.bad = true; draw(); }
+  }
+}
+
+/* ============ المراجعة ============ */
+async function vReview(fid) {
+  const m = $("#main");
+  const f = S.files.find(x => x.id === fid);
+  if (!f) { m.innerHTML = S.ready ? "<p>الملف غير موجود.</p>" : `<p class="mute">جارٍ التحميل...</p>`; return; }
+  if (!S.pages[fid] && S.db) {
+    m.innerHTML = `<p class="mute">جارٍ تحميل النص...</p>`;
+    const s = await S.db.collection("pages").where("fileId", "==", fid).get();
+    S.pages[fid] = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.page - b.page);
+    if (S.route !== "review-" + fid) return;
+  }
+  const pages = S.pages[fid] || [];
+  const only = S.attention;
+  const all = pages.flatMap(p => p.lines);
+  const st = { lines: all.length, rev: all.filter(l => l.r).length, prot: all.filter(l => l.p && !l.r).length, low: all.filter(l => l.c < 0.5 && !l.r).length };
+  m.innerHTML = `<p><a href="#bag-${esc(f.bagId)}">← الحقيبة</a></p>
+  <h1>${S.owner ? "مراجعة" : "قراءة"} النص المستخرج: ${esc(f.name)}</h1>
+  <p class="mute">نص مقروء من الأصل للبحث والاستخدام. الأصل نفسه لا يتغير. التصحيح لمطابقة الأصل فقط، وكل تصحيح يُسجَّل.</p>
+  <div class="stats" style="margin:12px 0"><div class="card stat"><b>${st.lines}</b>سطر</div><div class="card stat"><b>${st.rev}</b>تمت مراجعته</div><div class="card stat"><b>${st.prot}</b>نص محمي لم يُراجع</div><div class="card stat"><b>${st.low}</b>منخفض الثقة</div></div>
+  <div class="row" style="margin-bottom:10px"><button class="${only ? "ghost" : ""}" data-a="att" data-v="0">كل الأسطر</button><button class="${only ? "" : "ghost"}" data-a="att" data-v="1">ما يحتاج انتباهاً فقط</button>${f.assetId ? `<a href="/_blob/${esc(f.assetId)}" target="_blank" rel="noopener">فتح الأصل للمقارنة</a>` : ""}</div>
+  ${pages.map(p => { const ls = p.lines.filter(l => !only || (!l.r && (l.p || l.c < 0.5))); if (only && !ls.length) return ""; return `<section class="card" style="margin-bottom:12px"><h2>صفحة ${p.page}</h2>${ls.map(l => `
+    <div class="ln ${l.c < 0.5 && !l.r ? "low" : l.p && !l.r ? "prot" : ""}" data-p="${esc(p.id)}" data-l="${esc(l.id)}">
+      <span class="tag">${esc(TYPE_L[l.type] || "نص")}${l.p ? " 🔒" : ""}</span><span class="tx">${esc(l.t)}</span>
+      ${S.owner ? `<span class="row sm">${l.r ? `<span style="color:var(--brand2)">✓ مُراجع</span>` : `<button class="link" data-a="confirm">مطابق للأصل</button>`}<button class="link" data-a="correct">تصحيح</button></span>` : ""}
+    </div>`).join("")}</section>`; }).join("") || `<p class="mute">لا يوجد نص مستخرج لهذا الملف.</p>`}`;
+}
+async function updateLine(pageId, lineId, fn) {
+  const fid = pageId.split("-")[0];
+  const page = (S.pages[fid] || []).find(p => p.id === pageId); if (!page) return;
+  const fresh = await S.db.doc("pages/" + pageId).get(); // نقرأ أحدث نسخة قبل الكتابة
+  const lines = (fresh.exists ? fresh.data().lines : page.lines).map(l => ({ ...l }));
+  const l = lines.find(x => x.id === lineId); if (!l) return;
+  const old = l.t; fn(l);
+  await S.db.doc("pages/" + pageId).update({ lines });
+  page.lines = lines;
+  const f = S.files.find(x => x.id === fid);
+  const all = S.pages[fid].flatMap(p => p.lines);
+  if (f) await S.db.doc("files/" + fid).update({ stats: { ...(f.stats || {}), reviewed: all.filter(x => x.r).length, low: all.filter(x => x.c < 0.5 && !x.r).length } });
+  return { old, l };
+}
+
+/* ============ تحليل الذكاء الاصطناعي ============ */
+async function analyze(bagId) {
+  S.analyzing = true; S.aiErr = ""; render();
+  try {
+    const b = S.bags.find(x => x.id === bagId);
+    const files = S.files.filter(f => f.bagId === bagId && f.status === "extracted");
+    let text = "";
+    for (const f of files) {
+      if (!S.pages[f.id]) { const s = await S.db.collection("pages").where("fileId", "==", f.id).get(); S.pages[f.id] = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, c) => a.page - c.page); }
+      text += `\n### ملف: ${f.folder ? f.folder + "/" : ""}${f.name}\n` + S.pages[f.id].flatMap(p => p.lines.filter(l => l.c >= 0.5 || l.r).map(l => `[ص${p.page}] ${l.t}`)).join("\n");
+    }
+    text = text.slice(0, 60000);
+    if (text.length < 200) throw new Error("لا يوجد نص مستخرج كافٍ. ارفعي ملفات PDF أولاً.");
+    const prompt = `أنت مساعد فهرسة لمكتبة حقائب تربوية عربية. اقترح بيانات وصفية فقط.
+قواعد صارمة: لا تعيد صياغة النص الأصلي ولا تختصره ولا تصححه ولا تقترح تغييره. لا تنقل آيات أو أحاديث بصياغتك؛ أشر إليها برقم الصفحة فقط. اختر الفئات العمرية من القائمة فقط.
+أعد JSON فقط بهذا الشكل:
+{"summary":"جملتان أو ثلاث تصف موضوع الحقيبة","values":[{"label":"قيمة","pages":[1]}],"tags":["وسم"],"age_groups":["من القائمة"],"activities":[{"type":"لعب|حوار|تأمل في الوحي|تطبيق عملي|رسالة","title":"عنوان النشاط","page":2}]}
+عنوان الحقيبة: ${b?.title}
+الفئات العمرية المتاحة: ${AGES.join("، ")}
+النص المستخرج:
+${text}`;
+    const r = await S.sample.json(prompt, { modelTier: "default" });
+    const add = (kind, payload) => S.db.collection("suggestions").add({ bagId, kind, payload, status: "pending", at: now() });
+    if (r?.summary) await add("summary", { text: String(r.summary) });
+    for (const v of r?.values || []) await add("value", { label: String(v.label), pages: (v.pages || []).map(Number).filter(Boolean) });
+    for (const t of r?.tags || []) await add("tag", { label: String(t) });
+    for (const a of r?.age_groups || []) if (AGES.includes(a)) await add("age_group", { label: a });
+    for (const a of (r?.activities || []).slice(0, 20)) await add("activity", { type: String(a.type || ""), title: String(a.title || ""), page: Number(a.page) || null });
+    await log("ai_analysis", { name: b?.title });
+  } catch (e) { S.aiErr = e.code === "not_granted" ? "لم يُمنح إذن Claude لهذه الصفحة." : e.code === "rate_limited" ? "تجاوزتِ حد الاستخدام مؤقتاً. حاولي بعد قليل." : "تعذّر التحليل: " + (e.message || e.code); }
+  S.analyzing = false; render();
+}
+async function decideSugg(id, ok) {
+  const s = S.sugg.find(x => x.id === id); if (!s) return;
+  await S.db.doc("suggestions/" + id).update({ status: ok ? "accepted" : "rejected", decidedAt: now() });
+  if (ok) {
+    const b = S.bags.find(x => x.id === s.bagId);
+    if (b && (s.kind === "tag" || s.kind === "value")) await S.db.doc("bags/" + b.id).update({ tags: [...new Set([...(b.tags || []), s.payload.label])] });
+    if (b && s.kind === "age_group") await S.db.doc("bags/" + b.id).update({ ages: [...new Set([...(b.ages || []), s.payload.label])] });
+    if (b && s.kind === "summary" && !b.desc) await S.db.doc("bags/" + b.id).update({ desc: s.payload.text });
+  }
+  await log(ok ? "accept_suggestion" : "reject_suggestion", { name: descSugg(s) });
+}
+
+/* ============ المشاريع ============ */
+function vProjects() {
+  const mine = S.index.filter(p => p.owner === S.uid), others = S.index.filter(p => p.owner !== S.uid);
+  const card = p => `<a class="card" href="#project-${esc(p.owner)}~${esc(p.id)}" style="text-decoration:none;color:inherit"><div class="row"><h2>${esc(p.title)}</h2><span class="sp"></span><span class="chip">${esc(STATUS_L[p.status] || "مسودة")}</span></div>
+    <p class="mute sm" style="margin:0">${esc(S.bags.find(b => b.id === p.bagId)?.title ? "مشتق من: " + S.bags.find(b => b.id === p.bagId).title : "")}</p><p class="mute sm" style="margin:0">آخر تحديث ${fmtDate(p.updatedAt)}</p></a>`;
+  return `<div class="row"><h1>المشاريع</h1><span class="sp"></span>${S.canWrite && S.uid ? `<button data-a="newProject">مشروع جديد</button>` : ""}</div>
+  <p class="mute">المشروع منتج مشتق: يسحب نصوص الأصل كإشارات، ويحفظ كل تعديل كإصدار يمكن مقارنته.</p>
+  <h2 style="margin-top:16px">مشاريعي</h2><div class="grid">${mine.map(card).join("") || `<p class="mute">لا مشاريع بعد.</p>`}</div>
+  ${others.length ? `<h2 style="margin-top:20px">مشاريع الآخرين (عرض فقط)</h2><div class="grid">${others.map(card).join("")}</div>` : ""}`;
+}
+async function newProject(bagId) {
+  const r = await ask("مشروع جديد", [{ label: "عنوان المشروع", value: "" }, { label: "الحقيبة المصدر", type: "select", options: [["", "بدون"], ...S.bags.map(b => [b.id, b.title])] }, { label: "الفئة العمرية", type: "select", options: [["", "بدون"], ...AGES.map(a => [a, a])] }], "إنشاء");
+  if (!r || !r[0].trim()) return;
+  const pid = rid(), docId = rid();
+  const p = { title: r[0].trim(), bagId: bagId || r[1] || "", age: r[2] || "", status: "draft", owner: S.uid, units: [], links: [], docs: [{ id: docId, title: "المحتوى الرئيسي", version: 1 }], createdAt: now(), updatedAt: now() };
+  if (bagId) p.bagId = bagId;
+  try {
+    await S.db.doc(`work/${S.uid}/projects/${pid}`).set(p);
+    await S.db.doc(`work/${S.uid}/projects/${pid}/versions/${docId}~1`).set({ docId, v: 1, blocks: [{ id: rid(), k: "p", t: "" }], plain: "", note: "إنشاء المستند", at: now() });
+    await S.db.doc(`projectsIndex/${pid}`).set({ title: p.title, bagId: p.bagId, owner: S.uid, status: "draft", updatedAt: now() });
+    await log("create_project", { name: p.title });
+    go(`project-${S.uid}~${pid}`);
+  } catch (e) { S.err = "تعذّر إنشاء المشروع: " + (e.message || e.code); render(); }
+}
+async function getProject(owner, pid) {
+  const s = await S.db.doc(`work/${owner}/projects/${pid}`).get();
+  return s.exists ? { id: pid, owner, ...structuredClone(s.data()) } : null;
+}
+async function vProject(key) {
+  const [owner, pid] = key.split("~"); const m = $("#main");
+  if (!S.db) { m.innerHTML = `<p class="mute">جارٍ الاتصال...</p>`; return; }
+  const p = S.cur?.id === pid ? S.cur : await getProject(owner, pid);
+  if (!p) { m.innerHTML = "<p>المشروع غير موجود.</p>"; return; }
+  S.cur = p;
+  const can = owner === S.uid;
+  const bag = S.bags.find(b => b.id === p.bagId);
+  const kids = par => p.units.filter(u => (u.parent || null) === par).sort((a, b) => a.ord - b.ord);
+  const title = id => p.units.find(u => u.id === id)?.title || "";
+  const node = u => `<li><div class="row" style="gap:6px"><span class="k ${u.kind}">${KIND_L[u.kind]}</span><b>${esc(u.title)}</b>
+    ${u.docId ? `<a class="sm" href="#doc-${esc(owner)}~${esc(pid)}~${esc(u.docId)}">📄 المحتوى</a>` : ""}
+    ${can ? `${(CHILD[u.kind] || []).map(k => `<button class="link sm" data-a="addUnit" data-par="${u.id}" data-k="${k}">+ ${KIND_L[k]}</button>`).join("")}
+      ${u.kind === "objective" ? `<button class="link sm" data-a="linkUnit" data-id="${u.id}">ربط</button>` : ""}
+      ${!u.docId && u.kind !== "objective" ? `<button class="link sm" data-a="unitDoc" data-id="${u.id}">+ محتوى</button>` : ""}
+      <button class="link sm" data-a="renUnit" data-id="${u.id}">تسمية</button><button class="link sm danger" data-a="delUnit" data-id="${u.id}">حذف</button>` : ""}</div>
+    ${p.links.filter(l => l.from === u.id).map(l => `<div class="sm mute">↳ ${REL[p.units.find(x => x.id === l.to)?.kind] || "مرتبط بـ"}: ${esc(title(l.to))}</div>`).join("")}
+    ${kids(u.id).length ? `<ul>${kids(u.id).map(node).join("")}</ul>` : ""}</li>`;
+  m.innerHTML = `<p><a href="#projects">← المشاريع</a></p>
+  <div class="row"><h1>${esc(p.title)}</h1><span class="chip">${esc(STATUS_L[p.status] || "مسودة")}</span></div>
+  <p class="mute">${bag ? `مشتق من <a href="#bag-${esc(bag.id)}">${esc(bag.title)}</a>` : ""}${p.age ? " · " + esc(p.age) : ""}${can ? "" : " · مشروع لمستخدم آخر (عرض فقط)"}</p>
+  <div class="cols two" style="margin-top:14px">
+    <section class="card tree"><h2>الوحدات والأهداف</h2><p class="mute sm">ابني هيكل المنتج: وحدات، دروس، أهداف، أنشطة، مخرجات، وتقويم. واربطي كل هدف بما يحققه.</p>
+      <ul>${kids(null).map(node).join("") || `<li class="mute">لا وحدات بعد.</li>`}</ul>
+      ${can ? `<button class="ghost" style="margin-top:12px" data-a="addUnit" data-par="" data-k="unit">+ وحدة جديدة</button>` : ""}</section>
+    <section class="card"><div class="row"><h2>المستندات</h2><span class="sp"></span>${can ? `<button class="link" data-a="newDoc">مستند جديد</button>` : ""}</div>
+      <ul class="list">${p.docs.map(d => `<li><a href="#doc-${esc(owner)}~${esc(pid)}~${esc(d.id)}">${esc(d.title)}</a><div class="mute sm">الإصدار ${d.version}</div></li>`).join("")}</ul></section>
+  </div>`;
+}
+async function saveProject(p) {
+  p.updatedAt = now();
+  const { id, owner, ...body } = p;
+  await S.db.doc(`work/${owner}/projects/${id}`).set(body);
+  await S.db.doc(`projectsIndex/${id}`).set({ title: p.title, bagId: p.bagId, owner, status: p.status, updatedAt: p.updatedAt });
+}
+
+/* ============ المحرر ============ */
+let ED = null; // { owner,pid,docId,base,blocks,dirty }
+async function vDoc(key) {
+  const [owner, pid, docId] = key.split("~"); const m = $("#main");
+  if (!S.db) { m.innerHTML = `<p class="mute">جارٍ الاتصال...</p>`; return; }
+  if (!ED || ED.key !== key) {
+    m.innerHTML = `<p class="mute">جارٍ فتح المستند...</p>`;
+    const p = await getProject(owner, pid); if (!p) { m.innerHTML = "<p>المشروع غير موجود.</p>"; return; }
+    S.cur = p;
+    const d = p.docs.find(x => x.id === docId);
+    const vs = await S.db.collection(`work/${owner}/projects/${pid}/versions`).where("docId", "==", docId).get();
+    const versions = vs.docs.map(x => x.data()).sort((a, b) => b.v - a.v);
+    const draft = window.claude?.hot?.data?.ed;
+    ED = { key, owner, pid, docId, title: d?.title || "", base: d?.version || 1, versions, can: owner === S.uid,
+      blocks: draft?.key === key ? draft.blocks : structuredClone(versions[0]?.blocks || [{ id: rid(), k: "p", t: "" }]), dirty: draft?.key === key && draft.dirty };
+  }
+  drawEditor();
+}
+function drawEditor() {
+  const m = $("#main"), e = ED, p = S.cur;
+  m.innerHTML = `<p><a href="#project-${esc(e.owner)}~${esc(e.pid)}">← ${esc(p.title)}</a></p>
+  <div class="cols side"><div>
+    <h1>${esc(e.title)}</h1>
+    ${e.can ? `<div class="card row" style="position:sticky;top:0;z-index:5;padding:10px">
+      <button class="ghost" data-a="addBlk" data-k="p">+ فقرة</button><button class="ghost" data-a="addBlk" data-k="h">+ عنوان</button><button class="ghost" data-a="addBlk" data-k="li">+ نقطة</button>
+      <button class="ghost" data-a="picker">🔗 سحب من الحقيبة</button><span class="sp"></span>
+      <span class="sm mute" id="dirty">${e.dirty ? "تغييرات غير محفوظة" : e.saved ? esc(e.saved) : ""}</span>
+      <button data-a="saveDoc" ${e.dirty ? "" : "disabled"} id="saveBtn">حفظ إصدار</button></div>` : `<p class="note">عرض فقط: هذا المشروع لمستخدم آخر.</p>`}
+    ${e.err ? `<p class="err">${esc(e.err)}</p>` : ""}
+    <div id="pick"></div>
+    <div class="card" id="blocks">${e.blocks.map(blockHtml).join("")}</div>
+  </div>
+  <aside><section class="card"><h2>الإصدارات</h2><ul class="list">${e.versions.map((v, i) => `<li><b>إصدار ${v.v}</b>${v.note ? ` <span class="mute sm">· ${esc(v.note)}</span>` : ""}<div class="sm mute">${esc(new Date(v.at).toLocaleString("ar"))}</div>${e.versions[i + 1] ? `<a class="sm" href="#compare-${esc(e.owner)}~${esc(e.pid)}~${esc(e.docId)}~${e.versions[i + 1].v}~${v.v}">مقارنة بالسابق</a>` : ""}</li>`).join("")}</ul></section>
+  <section class="card" style="margin-top:14px"><h2>كيف تعمل الكتل</h2><p class="sm"><b>🔗 إشارة:</b> نص الأصل كما هو، مقفل.<br><b>🔒 محمي:</b> آية أو حديث أو اقتباس أو مرجع، لا يتحول إلى نسخة عمل.<br><b>✏️ نسخة عمل:</b> تعديلك على نسخة، والأصل باقٍ ويمكن عرضه.</p></section></aside></div>`;
+}
+function blockHtml(b, i) {
+  const can = ED.can, n = ED.blocks.length;
+  const tools = can ? `<span class="tools"><button class="link" data-a="mv" data-i="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} aria-label="تحريك لأعلى">↑</button><button class="link" data-a="mv" data-i="${i}" data-d="1" ${i === n - 1 ? "disabled" : ""} aria-label="تحريك لأسفل">↓</button><button class="link danger" data-a="rmBlk" data-i="${i}">حذف</button></span>` : "";
+  if (b.k === "ref") return `<div class="blk ref ${b.prot ? "prot" : ""}"><div class="meta">🔗 من الأصل · ${esc(TYPE_L[b.type] || "نص")}${b.prot ? " · 🔒 نص محمي لا يُعدَّل" : ""} · ${esc(b.src || "")}<span class="sp"></span>${can && !b.prot ? `<button class="link" data-a="detach" data-i="${i}">تحويل إلى نسخة عمل</button>` : ""}${tools}</div><div style="white-space:pre-wrap;line-height:2">${esc(b.orig)}</div></div>`;
+  if (b.k === "copy") { const changed = b.t.replace(/\s+/g, " ").trim() !== b.orig.replace(/\s+/g, " ").trim();
+    return `<div class="blk copy"><div class="meta" style="color:var(--viol)">✏️ نسخة عمل من الأصل · ${esc(b.src || "")} · ${changed ? "مُعدَّلة (الأصل محفوظ كما هو)" : "مطابقة للأصل"}<span class="sp"></span>${tools}</div>
+      <div class="ed" ${can ? `contenteditable="plaintext-only"` : ""} data-i="${i}">${esc(b.t)}</div>${changed ? `<details class="sm mute"><summary>عرض نص الأصل</summary><div style="white-space:pre-wrap">${esc(b.orig)}</div></details>` : ""}</div>`; }
+  return `<div class="blk ${b.k}"><div class="meta">${b.k === "h" ? "عنوان" : b.k === "li" ? "نقطة" : "فقرة"}<span class="sp"></span>${tools}</div><div class="ed" ${can ? `contenteditable="plaintext-only"` : ""} data-i="${i}" data-ph="اكتبي هنا...">${esc(b.t)}</div></div>`;
+}
+function markDirty() { ED.dirty = true; ED.saved = ""; const d = $("#dirty"); if (d) d.textContent = "تغييرات غير محفوظة"; const sb = $("#saveBtn"); if (sb) sb.disabled = false; }
+window.claude?.hot?.snapshot?.(() => ({ ed: ED && ED.dirty ? { key: ED.key, blocks: ED.blocks, dirty: true } : null }));
+async function drawPicker() {
+  const box = $("#pick"); if (!box) return;
+  const p = S.cur;
+  const bagId = S.pickBag || p.bagId || S.bags[0]?.id || "";
+  const files = S.files.filter(f => f.bagId === bagId && f.status === "extracted");
+  const fid = S.pickFile && files.some(f => f.id === S.pickFile) ? S.pickFile : files[0]?.id;
+  if (fid && !S.pages[fid]) { box.innerHTML = `<div class="card"><p class="mute">جارٍ تحميل النص...</p></div>`; const s = await S.db.collection("pages").where("fileId", "==", fid).get(); S.pages[fid] = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.page - b.page); }
+  const pages = S.pages[fid] || [];
+  S.sel = S.sel || new Set();
+  box.innerHTML = `<div class="card" style="margin-bottom:12px;border-color:var(--brand)">
+    <div class="row"><select id="pkBag">${S.bags.map(b => `<option value="${esc(b.id)}" ${b.id === bagId ? "selected" : ""}>${esc(b.title)}</option>`).join("")}</select>
+    <select id="pkFile">${files.map(f => `<option value="${esc(f.id)}" ${f.id === fid ? "selected" : ""}>${esc((f.folder ? f.folder + "/" : "") + f.name)}</option>`).join("")}</select></div>
+    <div class="row" style="margin:10px 0"><button data-a="insertSel">إدراج المحدد كإشارة إلى الأصل</button><button class="ghost" data-a="closePick">إغلاق</button></div>
+    <p class="sm mute">الإدراج لا ينسخ الأصل. يمكنك لاحقاً تحويل غير المحمي إلى نسخة عمل.</p>
+    <div style="max-height:380px;overflow:auto">${pages.map(pg => `<div><label class="row" style="font-weight:700"><input type="checkbox" style="width:auto" data-a="selPage" data-p="${esc(pg.id)}" ${pg.lines.length && pg.lines.every(l => S.sel.has(pg.id + "|" + l.id)) ? "checked" : ""}> صفحة ${pg.page} (تحديد الكل)</label>
+      ${pg.lines.map(l => `<label class="row sm" style="align-items:flex-start;margin-inline-start:22px"><input type="checkbox" style="width:auto;margin-top:6px" data-a="selLine" data-k="${esc(pg.id + "|" + l.id)}" ${S.sel.has(pg.id + "|" + l.id) ? "checked" : ""}><span style="${l.c < 0.5 && !l.r ? "color:#b91c1c" : ""}">${l.p ? "🔒 " : ""}${esc(l.t)}${l.c < 0.5 && !l.r ? " (لم يُراجع)" : ""}</span></label>`).join("")}</div>`).join("") || `<p class="mute">لا يوجد نص مستخرج في هذه الحقيبة.</p>`}</div></div>`;
+  S.pickFileCur = fid;
+}
+async function saveDoc() {
+  const e = ED; e.err = "";
+  const note = await ask("حفظ إصدار جديد", [{ label: "وصف مختصر لهذا الإصدار (اختياري)", value: "" }], "حفظ");
+  if (note === null) return;
+  try {
+    // التحقق: كتل الإشارة والنصوص المحمية يجب أن تطابق الأصل الحالي حرفياً
+    for (const b of e.blocks.filter(x => x.k === "ref" || x.k === "copy")) {
+      const s = await S.db.doc("pages/" + b.pageId).get();
+      const l = s.exists ? s.data().lines.find(x => x.id === b.lineId) : null;
+      if (!l) throw new Error("كتلة تشير إلى نص لم يعد موجوداً في الأصل.");
+      if (b.k === "ref" && b.orig !== l.t) b.orig = l.t; // صُحّح الاستخراج: نعرض نص الأصل المصحح
+      if (b.k === "copy" && l.p && b.t !== l.t) throw new Error("لا يمكن تغيير نص محمي (آية أو حديث أو اقتباس).");
+    }
+    const p = await getProject(e.owner, e.pid);
+    const d = p.docs.find(x => x.id === e.docId);
+    if (d.version !== e.base) throw new Error(`تغيّر المستند منذ فتحه (الإصدار ${d.version}). أعيدي فتحه قبل الحفظ.`);
+    const v = d.version + 1;
+    const plain = e.blocks.map(b => b.k === "ref" ? b.orig : b.t).join("\n");
+    await S.db.doc(`work/${e.owner}/projects/${e.pid}/versions/${e.docId}~${v}`).set({ docId: e.docId, v, blocks: e.blocks, plain, note: note[0] || "", at: now() });
+    d.version = v; await saveProject(p); S.cur = p;
+    e.base = v; e.dirty = false; e.saved = `حُفظ الإصدار ${v}`;
+    e.versions.unshift({ docId: e.docId, v, blocks: structuredClone(e.blocks), plain, note: note[0] || "", at: now() });
+    await log("save_version", { name: `${p.title} · إصدار ${v}` });
+  } catch (er) { e.err = er.message || String(er.code); }
+  drawEditor();
+}
+
+/* ============ المقارنة ============ */
+function diffWords(a, b) {
+  const A = a.split(/(\s+)/), B = b.split(/(\s+)/);
+  if (A.length * B.length > 4e6) return [{ t: b, k: "" }];
+  const n = A.length, m = B.length, dp = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const out = []; let i = 0, j = 0;
+  const push = (t, k) => { const l = out[out.length - 1]; if (l && l.k === k) l.t += t; else out.push({ t, k }); };
+  while (i < n && j < m) { if (A[i] === B[j]) { push(A[i], ""); i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) push(A[i++], "del"); else push(B[j++], "ins"); }
+  while (i < n) push(A[i++], "del"); while (j < m) push(B[j++], "ins");
+  return out;
+}
+async function vCompare(key) {
+  const [owner, pid, docId, a, b] = key.split("~"); const m = $("#main");
+  if (!S.db) { m.innerHTML = `<p class="mute">جارٍ الاتصال...</p>`; return; }
+  const [va, vb] = await Promise.all([a, b].map(v => S.db.doc(`work/${owner}/projects/${pid}/versions/${docId}~${v}`).get()));
+  if (!va.exists || !vb.exists) { m.innerHTML = "<p>لم يُعثر على الإصدارين.</p>"; return; }
+  const parts = diffWords(va.data().plain || "", vb.data().plain || "");
+  const cnt = k => parts.filter(p => p.k === k).reduce((s, p) => s + p.t.trim().split(/\s+/).filter(Boolean).length, 0);
+  m.innerHTML = `<p><a href="#doc-${esc(owner)}~${esc(pid)}~${esc(docId)}">← العودة للمستند</a></p><h1>مقارنة الإصدار ${esc(a)} بالإصدار ${esc(b)}</h1>
+  <p><span class="chip ins">+${cnt("ins")} كلمة</span> <span class="chip del" style="text-decoration:none">−${cnt("del")} كلمة</span></p>
+  <div class="card" style="white-space:pre-wrap;line-height:2.1">${parts.map(p => `<span class="${p.k}">${esc(p.t)}</span>`).join("")}</div>`;
+}
+
+/* ============ الأحداث ============ */
+document.addEventListener("input", e => {
+  const ed = e.target.closest?.(".ed"); if (!ed || !ED) return;
+  const b = ED.blocks[+ed.dataset.i]; if (!b) return;
+  b.t = ed.innerText.replace(/\n$/, ""); markDirty();
+});
+document.addEventListener("focusin", e => { if (e.target.closest?.(".ed")) S.editing = true; });
+document.addEventListener("focusout", e => { if (e.target.closest?.(".ed")) S.editing = false; });
+document.addEventListener("submit", e => {
+  if (e.target.dataset.a === "search") { e.preventDefault(); S.q = $("#q").value; loadAllPages().then(render); render(); }
+});
+document.addEventListener("change", async e => {
+  const t = e.target;
+  if (t.id === "fpick" || t.id === "dpick") { await uploadFiles(S.upBag || (S.route || "").slice(4), t.files); t.value = ""; }
+  if (t.id === "pkBag") { S.pickBag = t.value; S.pickFile = ""; drawPicker(); }
+  if (t.id === "pkFile") { S.pickFile = t.value; drawPicker(); }
+  if (t.dataset.a === "selLine") { t.checked ? S.sel.add(t.dataset.k) : S.sel.delete(t.dataset.k); }
+  if (t.dataset.a === "selPage") { const pg = (S.pages[S.pickFileCur] || []).find(x => x.id === t.dataset.p); pg?.lines.forEach(l => t.checked ? S.sel.add(pg.id + "|" + l.id) : S.sel.delete(pg.id + "|" + l.id)); drawPicker(); }
+});
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-a]"); if (!el || el.tagName === "FORM" || el.tagName === "INPUT") return;
+  const a = el.dataset.a, id = el.dataset.id;
+  try {
+    if (a === "newBag" || a === "editBag") {
+      const b = a === "editBag" ? S.bags.find(x => x.id === id) : {};
+      const r = await ask(a === "newBag" ? "حقيبة جديدة" : "تعديل بيانات الحقيبة", [{ label: "العنوان", value: b.title || "" }, { label: "الوصف", type: "textarea", value: b.desc || "" }, { label: "الوسوم (افصلي بفاصلة)", value: (b.tags || []).join("، ") }, { label: "الفئات العمرية (افصلي بفاصلة)", value: (b.ages || []).join("، ") }]);
+      if (!r || !r[0].trim()) return;
+      const body = { title: r[0].trim(), desc: r[1].trim(), tags: r[2].split(/[،,]/).map(x => x.trim()).filter(Boolean), ages: r[3].split(/[،,]/).map(x => x.trim()).filter(Boolean) };
+      if (a === "newBag") { const ref = await S.db.collection("bags").add({ ...body, createdAt: now(), by: S.uid || "" }); await log("create_bag", { name: body.title }); go("bag-" + ref.id); }
+      else await S.db.doc("bags/" + id).update(body);
+    }
+    else if (a === "pick" || a === "pickDir") { S.upBag = id; $(a === "pick" ? "#fpick" : "#dpick").click(); }
+    else if (a === "att") { S.attention = el.dataset.v === "1"; render(); }
+    else if (a === "confirm" || a === "correct") {
+      const ln = el.closest(".ln"), pid = ln.dataset.p, lid = ln.dataset.l;
+      if (a === "confirm") { await updateLine(pid, lid, l => { l.r = true; }); await log("confirm_line", {}); }
+      else {
+        const cur = (S.pages[pid.split("-")[0]] || []).find(p => p.id === pid)?.lines.find(l => l.id === lid);
+        const r = await ask("تصحيح لمطابقة الأصل", [{ type: "info", text: cur?.p ? "نص محمي: انسخيه حرفياً من الأصل دون أي تغيير في المعنى أو الصياغة." : "صحّحي أخطاء القراءة فقط ليطابق النص الأصل." }, { label: "النص", type: "textarea", value: cur?.t || "" }]);
+        if (!r) return;
+        const res = await updateLine(pid, lid, l => { l.t = r[1]; l.r = true; l.c = 1; });
+        if (res) { await S.db.collection("corrections").add({ pageId: pid, lineId: lid, old: res.old, new: r[1], at: now(), by: S.uid || "" }); await log("correct_line", {}); }
+      }
+      render();
+    }
+    else if (a === "analyze") analyze(id);
+    else if (a === "sugg") await decideSugg(id, el.dataset.ok === "1");
+    else if (a === "newProject") await newProject(el.dataset.bag);
+    else if (["addUnit", "renUnit", "delUnit", "linkUnit", "unitDoc", "newDoc"].includes(a)) await projectAction(a, el);
+    else if (a === "addBlk") { ED.blocks.push({ id: rid(), k: el.dataset.k, t: "" }); markDirty(); drawEditor(); $(`.ed[data-i="${ED.blocks.length - 1}"]`)?.focus(); }
+    else if (a === "mv") { const i = +el.dataset.i, d = +el.dataset.d; [ED.blocks[i], ED.blocks[i + d]] = [ED.blocks[i + d], ED.blocks[i]]; markDirty(); drawEditor(); }
+    else if (a === "rmBlk") { ED.blocks.splice(+el.dataset.i, 1); markDirty(); drawEditor(); }
+    else if (a === "detach") { const b = ED.blocks[+el.dataset.i]; if (b.prot) return; Object.assign(b, { k: "copy", t: b.orig }); markDirty(); drawEditor(); }
+    else if (a === "picker") { S.sel = new Set(); drawPicker(); }
+    else if (a === "closePick") { $("#pick").innerHTML = ""; }
+    else if (a === "insertSel") {
+      const add = [];
+      for (const k of S.sel) { const [pgId, lid] = k.split("|"); const pg = Object.values(S.pages).flat().find(p => p.id === pgId); const l = pg?.lines.find(x => x.id === lid); if (!l) continue;
+        const f = S.files.find(x => x.id === pg.fileId); add.push({ pg, l, src: f?.name || "", ord: pg.page * 10000 + pg.lines.indexOf(l) }); }
+      add.sort((x, y) => x.ord - y.ord);
+      for (const { pg, l, src } of add) ED.blocks.push({ id: rid(), k: "ref", pageId: pg.id, lineId: l.id, orig: l.t, t: l.t, type: l.type, prot: !!l.p, src });
+      if (ED.blocks.length > 1 && ED.blocks[0].k === "p" && !ED.blocks[0].t) ED.blocks.shift();
+      S.sel = new Set(); markDirty(); drawEditor();
+    }
+    else if (a === "saveDoc") await saveDoc();
+  } catch (er) { S.err = "تعذّر: " + (er.message || er.code || er); render(); }
+});
+async function projectAction(a, el) {
+  const p = S.cur; if (!p || p.owner !== S.uid) return;
+  const id = el.dataset.id;
+  if (a === "addUnit") {
+    const k = el.dataset.k, par = el.dataset.par || null;
+    const r = await ask(`إضافة ${KIND_L[k]}`, [{ label: "العنوان", value: "" }], "إضافة"); if (!r || !r[0].trim()) return;
+    p.units.push({ id: rid(), parent: par, kind: k, title: r[0].trim(), ord: p.units.filter(u => (u.parent || null) === par).length, docId: "" });
+  } else if (a === "renUnit") {
+    const u = p.units.find(x => x.id === id); const r = await ask("تسمية", [{ label: "العنوان", value: u.title }]); if (!r || !r[0].trim()) return; u.title = r[0].trim();
+  } else if (a === "delUnit") {
+    const u = p.units.find(x => x.id === id); if (!(await confirmAsk(`حذف «${u.title}» وما تحته؟`, "حذف"))) return;
+    const gone = new Set([id]); let grew = true; while (grew) { grew = false; for (const x of p.units) if (!gone.has(x.id) && gone.has(x.parent)) { gone.add(x.id); grew = true; } }
+    p.units = p.units.filter(x => !gone.has(x.id)); p.links = p.links.filter(l => !gone.has(l.from) && !gone.has(l.to));
+  } else if (a === "linkUnit") {
+    const targets = p.units.filter(u => REL[u.kind]);
+    if (!targets.length) { await ask("أضيفي أنشطة أو مخرجات أو تقويماً أولاً.", [{ type: "info", text: "" }], "حسناً"); return; }
+    const u = p.units.find(x => x.id === id);
+    const r = await ask(`اربطي الهدف «${u.title}» بـ`, [{ label: "العنصر", type: "select", options: targets.map(t => [t.id, `${KIND_L[t.kind]}: ${t.title}`]) }], "ربط / إلغاء الربط");
+    if (!r) return;
+    const exists = p.links.findIndex(l => l.from === id && l.to === r[0]);
+    exists >= 0 ? p.links.splice(exists, 1) : p.links.push({ from: id, to: r[0] });
+  } else if (a === "unitDoc" || a === "newDoc") {
+    const u = a === "unitDoc" ? p.units.find(x => x.id === id) : null;
+    const r = await ask("مستند جديد", [{ label: "العنوان", value: u ? u.title : "" }], "إنشاء"); if (!r || !r[0].trim()) return;
+    const docId = rid();
+    p.docs.push({ id: docId, title: r[0].trim(), version: 1 });
+    if (u) u.docId = docId;
+    await S.db.doc(`work/${p.owner}/projects/${p.id}/versions/${docId}~1`).set({ docId, v: 1, blocks: [{ id: rid(), k: "p", t: "" }], plain: "", note: "إنشاء المستند", at: now() });
+  }
+  await saveProject(p); render();
+}
+
+boot();
+}
+</script>
+</body>
+</html>
