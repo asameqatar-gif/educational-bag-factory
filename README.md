@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# مصنع الحقائب التربوية والاستوديو الإبداعي
 
-## Getting Started
+منصة عربية مجانية لإدارة الحقائب التربوية الأصلية وإنتاج منتجات مشتقة منها، مع حماية كاملة للمحتوى الأصلي.
 
-First, run the development server:
+## المرحلة 1 (الحالية): الأساس وإدارة الحقائب
+- حسابات وأدوار (المالكة، مشرف، منتج محتوى، مشاهد). أول حساب يُنشأ يصبح المالكة.
+- المكتبة المركزية: حقائب، تصنيفات، فئات عمرية، إتاحة (خاصة/محدودة/عامة).
+- رفع ملفات ومجلدات كاملة (PDF، Office، صور، صوت، فيديو) مباشرة إلى التخزين، مع بصمة SHA-256 يُعاد حسابها في الخادم.
+- الأصل لا يُعدَّل ولا يُحذف (Trigger + RLS + سياسات التخزين)، وسجل تدقيق لا يُحذف.
+- عامل استخراج عربي (`workers/extract`) يصلح انعكاس رباط «لا» في PDF، ويكشف الآيات والمراجع والاقتباسات كنصوص محمية، ويستخدم OCR للصفحات غير المقروءة.
+- شاشة مراجعة: «مطابق للأصل» أو «تصحيح» لمطابقة الأصل فقط، وكل تصحيح مسجَّل.
+- عامل تحليل (`workers/analyze`) يكتب اقتراحات فقط (وسوم، قيم، فئات عمرية، ملخص، أنشطة) بانتظار قرار المالكة، مع سقف إنفاق شهري.
+- بحث عربي يتجاهل التشكيل والهمزات في الحقائب وداخل نصوص الملفات.
 
+## التشغيل محلياً
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io npx supabase start -x studio,imgproxy,vector,logflare,edge-runtime,realtime,mailpit,supavisor,postgres-meta
+cp .env.example .env.local   # ضعي PUBLISHABLE_KEY من مخرجات الأمر السابق
+npm run build && npm start   # http://localhost:3000
+
+# عامل الاستخراج (يحتاج poppler-utils وtesseract-ocr-ara وlibreoffice)
+pip install -r workers/extract/requirements.txt
+DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres \
+SUPABASE_URL=http://127.0.0.1:54321 SUPABASE_SECRET_KEY=<SECRET_KEY> python workers/extract/worker.py
+
+# عامل التحليل (يحتاج مفتاح Claude API)
+pip install -r workers/analyze/requirements.txt
+DATABASE_URL=... ANTHROPIC_API_KEY=... AI_MONTHLY_CAP_USD=60 python workers/analyze/analyze.py
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## الاختبارات
+```bash
+set -a; . ./.env.local; set +a
+node scripts/e2e-phase1.mjs path/to/file.pdf   # 14 اختباراً على Supabase حقيقي
+```
+اختبار الترحيلات على Postgres عادي: `supabase/tests/stub_supabase.sql` ثم ملفات `supabase/migrations` ثم `supabase/tests/phase1_protection_test.sql`.

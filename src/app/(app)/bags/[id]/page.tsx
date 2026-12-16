@@ -4,6 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import { formatBytes, kindLabel, type FileKind } from "@/lib/files";
 import Uploader from "./uploader";
 import DownloadButton from "./download";
+import Link from "next/link";
+import Suggestions, { type Suggestion } from "./suggestions";
 
 type FileRow = {
   id: string; folder_path: string; file_name: string; kind: FileKind; size_bytes: number;
@@ -22,6 +24,12 @@ export default async function BagPage({ params }: PageProps<"/bags/[id]">) {
     .select("id, folder_path, file_name, kind, size_bytes, sha256, storage_path, version, uploaded_at")
     .eq("bag_id", id).order("folder_path").order("file_name");
   const isOwner = s.roles.includes("owner");
+  const isAdmin = isOwner || s.roles.includes("admin");
+  const [{ data: sugg }, { data: run }] = isAdmin ? await Promise.all([
+    supabase.from("ai_suggestions").select("id, kind, payload, status").eq("bag_id", id).order("created_at"),
+    supabase.from("analysis_runs").select("status, error, cost_usd, created_at").eq("bag_id", id)
+      .order("created_at", { ascending: false }).limit(1).maybeSingle(),
+  ]) : [{ data: [] }, { data: null }];
 
   // تجميع الملفات حسب المجلد للحفاظ على بنية الحقيبة الأصلية
   const groups = new Map<string, FileRow[]>();
@@ -44,6 +52,7 @@ export default async function BagPage({ params }: PageProps<"/bags/[id]">) {
       </header>
 
       {isOwner && <Uploader bagId={bag.id} />}
+      {isAdmin && <Suggestions bagId={bag.id} items={(sugg ?? []) as Suggestion[]} run={run} />}
 
       <section className="card">
         <h2 className="mb-1 text-lg font-bold">الملفات الأصلية ({files?.length ?? 0})</h2>
@@ -59,7 +68,12 @@ export default async function BagPage({ params }: PageProps<"/bags/[id]">) {
                     <td className="py-2 text-stone-500">{kindLabel[f.kind]}</td>
                     <td className="py-2 text-stone-500">{formatBytes(f.size_bytes)}</td>
                     <td className="py-2 font-mono text-xs text-stone-400" dir="ltr" title={f.sha256}>{f.sha256.slice(0, 12)}…</td>
-                    <td className="py-2 text-left"><DownloadButton path={f.storage_path} /></td>
+                    <td className="py-2 text-left">
+                      <span className="flex justify-end gap-3">
+                        {isOwner && <Link className="text-brand underline" href={`/bags/${bag.id}/files/${f.id}`}>مراجعة النص</Link>}
+                        <DownloadButton path={f.storage_path} />
+                      </span>
+                    </td>
                   </tr>
                 ))}
               </tbody>

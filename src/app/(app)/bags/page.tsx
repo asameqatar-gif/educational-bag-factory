@@ -12,11 +12,12 @@ export default async function BagsPage({ searchParams }: PageProps<"/bags">) {
   const supabase = await createClient();
   let bagsQuery = supabase.from("bags").select("id, title, description, access, status, tags, updated_at, categories(name)")
     .order("updated_at", { ascending: false }).limit(100);
-  let nodeHits: { id: string; text: string; bag_files: { bag_id: string; file_name: string } | null }[] = [];
+  let nodeHits: { id: string; text: string; page_no: number | null; bag_files: { bag_id: string; file_name: string } | null }[] = [];
   if (term) {
     const { data: norm } = await supabase.rpc("ar_normalize", { t: term });
     bagsQuery = bagsQuery.textSearch("search", String(norm ?? term), { type: "plain", config: "simple" });
-    const { data } = await supabase.from("content_nodes").select("id, text, bag_files(bag_id, file_name)")
+    const { data } = await supabase.from("content_nodes").select("id, text, page_no, bag_files(bag_id, file_name)")
+      .neq("extraction_method", "ocr").neq("node_type", "page")
       .textSearch("search", String(norm ?? term), { type: "plain", config: "simple" }).limit(20);
     nodeHits = (data ?? []) as unknown as typeof nodeHits;
   }
@@ -53,6 +54,7 @@ export default async function BagsPage({ searchParams }: PageProps<"/bags">) {
             {nodeHits.map((n) => (
               <li key={n.id}>
                 <Link className="text-brand underline" href={`/bags/${n.bag_files?.bag_id}`}>{n.bag_files?.file_name}</Link>
+                {n.page_no && <span className="text-stone-500"> · صفحة {n.page_no.toLocaleString("ar")}</span>}
                 <p className="line-clamp-2 text-stone-600">{n.text}</p>
               </li>
             ))}
