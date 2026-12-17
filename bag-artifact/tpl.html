@@ -51,12 +51,19 @@ nav.main a.on{background:var(--ms);color:#fff}
 .scene .mote{position:absolute;bottom:-10px;left:var(--x);width:6px;height:6px;border-radius:50%;background:rgba(255,240,200,.85);box-shadow:0 0 8px rgba(255,220,150,.9);animation:rise var(--d,12s) linear infinite;animation-delay:var(--dl,0s);pointer-events:none}
 @keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--dx,30px),-120vh);opacity:0}}
 .scene .vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 60%,rgba(92,14,37,.18));pointer-events:none}
-.scene .cap{position:absolute;inset-inline:0;bottom:0;padding:60px 26px 22px;background:linear-gradient(transparent,rgba(42,10,20,.72));color:#fff;z-index:2}
+.scene .cap{position:absolute;inset-inline:0;bottom:0;padding:110px 28px 24px;background:linear-gradient(180deg,rgba(42,10,20,0),rgba(42,10,20,.55) 45%,rgba(36,8,18,.9));color:#fff;z-index:2}
+.scene .cap p,.scene .cap .tg{text-shadow:0 1px 8px rgba(0,0,0,.45)}
 .scene .cap h1,.scene .cap h2{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .scene .cap .tg{color:#f6e3b8;font-weight:600}
 .scene .fade{position:absolute;inset:-4%;opacity:0;transition:opacity 1.6s ease}
 .scene .fade.on{opacity:1}
-.scene .play{position:absolute;inset-inline-end:14px;top:14px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.75);color:var(--ms);font-weight:700}
+.scene .play{position:absolute;inset-inline-end:14px;top:14px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.55);backdrop-filter:blur(6px);color:var(--ms);font-size:.8rem;font-weight:700;opacity:.55;transition:opacity .3s}
+.scene:hover .play,.scene .play:focus-visible{opacity:1}
+.vcard .thumb .play,.vcard .thumb .mote{display:none}
+.scene.off *{animation-play-state:paused!important}
+.scene img{opacity:0;transition:opacity .9s ease}.scene img.ld{opacity:1}
+.ctrl .seg{flex:1 1 100%}
+#lb img:not([src]){display:none}
 .scene.paused *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.scene *{animation:none!important}.scene .spk,.scene .mote{display:none}}
 /* ===== الرئيسية ===== */
@@ -189,7 +196,7 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;padding:24px 0 40px}
 #show .simg{max-height:62vh;max-width:100%;border-radius:20px}
 #show .bottom{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-top:1px solid var(--line);gap:10px;flex-wrap:wrap}
 #show .dots{display:flex;gap:5px;flex-wrap:wrap;max-width:50%}#show .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}#show .dots i.on{background:var(--ms)}
-@media(max-width:640px){nav.main{order:3;width:100%;flex:1 1 100%;justify-content:center}.bar{gap:6px}.map .node b{font-size:.82rem}.step{grid-template-columns:minmax(0,1fr)}.act{padding:18px}.scene{aspect-ratio:1.1/1}.scene.wide{aspect-ratio:1.2/1}}
+@media(max-width:640px){nav.main{order:3;width:100%;flex:1 1 100%;justify-content:center}.bar{gap:6px}.map .node b{font-size:.82rem}.step{grid-template-columns:minmax(0,1fr)}.act{padding:18px}.scene{aspect-ratio:1.1/1}.scene .cap{padding:64px 18px 16px}.wkhead .meta span{font-size:.74rem;padding:1px 10px}.scene.wide{aspect-ratio:1.2/1}}
 @media print{header.top,.actions,.pager,.crumb,footer,#show,#lb,.tabs,.noprint,.scene .play{display:none!important}
  body{background:#fff;color:#000;font-size:11.5pt}.card,.step{box-shadow:none}details.more{border:0}details.more>*:not(summary){display:block}
  .scene{max-height:8cm;aspect-ratio:auto}.scene *{animation:none!important}.scene .spk,.scene .mote,.scene .sweep{display:none}.pages img{break-inside:avoid}}
@@ -263,7 +270,7 @@ function scene(src, cap = "", cls = "", seed = 7) {
   const r = rnd(seed); let fx = "";
   for (let i = 0; i < 9; i++) fx += `<i class="spk" style="--x:${(8 + r() * 84).toFixed(1)}%;--y:${(6 + r() * 60).toFixed(1)}%;--s:${(10 + r() * 14).toFixed(0)}px;--d:${(2.8 + r() * 3).toFixed(1)}s;--dl:${(r() * 5).toFixed(1)}s"></i>`;
   for (let i = 0; i < 8; i++) fx += `<i class="mote" style="--x:${(r() * 100).toFixed(1)}%;--d:${(9 + r() * 9).toFixed(1)}s;--dl:${(r() * 9).toFixed(1)}s;--dx:${(r() * 80 - 40).toFixed(0)}px"></i>`;
-  return `<div class="scene ${cls}" data-scene><div class="lyr"><img src="${esc(src)}" alt="" style="--ox:${(30 + r() * 40).toFixed(0)}%;--oy:${(40 + r() * 30).toFixed(0)}%"></div><div class="sun"></div><div class="sweep"></div>${fx}<div class="vig"></div><button class="play noprint" data-act="pause" aria-label="إيقاف الحركة">❚❚</button>${cap ? `<div class="cap">${cap}</div>` : ""}</div>`;
+  return `<div class="scene ${cls}" data-scene><div class="lyr"><img src="${esc(src)}" alt="" onload="this.classList.add('ld')" onerror="this.classList.add('ld')" style="--ox:${(30 + r() * 40).toFixed(0)}%;--oy:${(40 + r() * 30).toFixed(0)}%"></div><div class="sun"></div><div class="sweep"></div>${fx}<div class="vig"></div><button class="play noprint" data-act="pause" aria-label="إيقاف الحركة">❚❚</button>${cap ? `<div class="cap">${cap}</div>` : ""}</div>`;
 }
 document.addEventListener("pointermove", e => {
   const sc = e.target.closest?.("[data-scene]"); if (!sc) return;
@@ -300,8 +307,11 @@ function nav() {
 function render() {
   nav(); const [b, ...r] = (location.hash.slice(1) || "home").split("-"); const app = $("#app");
   app.innerHTML = b === "value" ? vValue(r[0]) : b === "week" ? vWeek(r[0], +r[1]) : b === "values" ? vValues() : b === "sources" ? vSources() : vHome();
-  startHero();
+  startHero(); watchScenes();
 }
+/* إيقاف حركة المشاهد خارج الشاشة لتوفير الطاقة */
+const scIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("off", !e.isIntersecting)), { rootMargin: "80px" }) : null;
+function watchScenes() { if (!scIO) return; scIO.disconnect(); document.querySelectorAll("[data-scene]").forEach(x => scIO.observe(x)); }
 let rzT; addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => { if (document.querySelector(".map")) render(); }, 250); });
 addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
 function audSeg(v) {
@@ -311,7 +321,7 @@ function valueCards() {
   return `<div class="grid2">${DATA.values.map(v => { const t = track(v); const d = t.filter(w => weekDone(v, w)).length; const auds = Object.keys(v.tracks).length;
     return `<a class="card vcard" href="#value-${v.id}"><div class="thumb">${scene(v.cover, "", "", v.id.length * 13)}</div><div class="in"><span class="badge">${esc(v.journey)}</span>
     <h3 style="margin-top:8px">قيمة ${esc(v.name)}</h3><p class="hint" style="margin:.2rem 0 10px">${esc(v.summary)}</p>
-    <div class="hint">${AR(auds)} ${auds > 2 ? "فئات" : "فئة"} · ثماني محطات${t.length ? ` · ${AR(d)} من ${AR(t.length)} لـ ${esc(audName(S.aud))}` : ""}</div>${t.length ? `<div class="progress" style="margin-top:8px"><i style="width:${d / t.length * 100}%"></i></div>` : ""}</div></a>`; }).join("")}</div>`;
+    <div class="hint">${AR(auds)} ${auds > 2 ? "فئات" : "فئة"} · ثماني محطات</div>${t.length ? `<div class="hint" style="margin-top:4px">الأختام: ${AR(d)} من ${AR(t.length)} (${esc(audName(S.aud))})</div>` : ""}${t.length ? `<div class="progress" style="margin-top:8px"><i style="width:${d / t.length * 100}%"></i></div>` : ""}</div></a>`; }).join("")}</div>`;
 }
 let heroT;
 function startHero() {
@@ -319,7 +329,7 @@ function startHero() {
   const srcs = DATA.values.flatMap(v => Object.values(v.tracks).flat().map(w => w.scene)).filter((s, i, a) => s && a.indexOf(s) === i);
   let k = 0; const lyr = h.querySelector(".lyr");
   heroT = setInterval(() => { if (!document.body.contains(h)) return clearInterval(heroT); if (h.classList.contains("paused")) return;
-    k = (k + 1) % srcs.length; const im = new Image(); im.src = srcs[k]; im.onload = () => { const f = document.createElement("div"); f.className = "fade"; f.innerHTML = `<img src="${esc(srcs[k])}" alt="" style="width:100%;height:100%;object-fit:cover">`; lyr.append(f); requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add("on"))); setTimeout(() => { while (lyr.children.length > 2) lyr.children[1].remove(); }, 1800); }; }, 6500);
+    k = (k + 1) % srcs.length; const im = new Image(); im.src = srcs[k]; im.onload = () => { const f = document.createElement("div"); f.className = "fade"; f.innerHTML = `<img class="ld" src="${esc(srcs[k])}" alt="" style="width:100%;height:100%;object-fit:cover">`; lyr.append(f); requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add("on"))); setTimeout(() => { while (lyr.children.length > 2) lyr.children[1].remove(); }, 1800); }; }, 6500);
 }
 function vHome() {
   const hero = scene(DATA.values[0].tracks["edu-upper"][0].scene, `<span class="pill" style="background:rgba(255,255,255,.15);color:#f6e3b8;border-color:#f6e3b8">${esc(DATA.meta.program)}</span><h1 style="margin-top:10px">${esc(DATA.meta.title)}</h1><div class="tg">${esc(DATA.meta.tagline)}</div>`, "wide", 3).replace('data-scene', 'data-scene id="heroScene"');
