@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حقيبة القيم</title>
+<meta name="claude:search" content="حقيبة القيم التفاعلية: قيمة الصدق وقيمة الوفاء، لكل قيمة رحلة من ثماني محطات أسبوعية للمربي وللمراحل الابتدائية والإعدادية والثانوية، مع الطابور الصباحي وحصة الاحتياط والحصة المكتبية ونشاط الاستراحة، ووضع عرض صفي وطباعة وأختام، ومشاهد متحركة من رسوم الحقيبة. ألوان عنابية ورملية بزخارف أقواس.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--maroon:light-dark(#75122f,#e7a3b4);--mink:light-dark(#5c0e25,#f3c6d1);--ms:#75122f;--rose:light-dark(#9a4e56,#d79aa4);--gold:light-dark(#b8893f,#e2bd7a);
+--sand:light-dark(#efe0c4,#3a2a22);--sand2:light-dark(#f6eee1,#2a1f1a);--paper:light-dark(#fbf8f3,#1a1412);--card:light-dark(#fffdf9,#241b17);
+--ink:light-dark(#2a1a1d,#f3e9e2);--mute:light-dark(#76625f,#bba9a1);--line:light-dark(#eadccb,#3d2e27);
+--sh:light-dark(0 1px 2px rgba(117,18,47,.06),0 6px 22px rgba(117,18,47,.08));--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{font-size:var(--fs)}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.85 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"El Messiri","IBM Plex Sans Arabic",serif;line-height:1.3;margin:0}
+a{color:var(--maroon)}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;min-height:62px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"El Messiri";font-weight:700;font-size:1.2rem;color:var(--mink);text-decoration:none}
+nav.main{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+nav.main a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--mute);font-weight:500;min-height:40px;display:flex;align-items:center}
+nav.main a.on{background:var(--ms);color:#fff}
+.tools{display:flex;gap:6px}.ib{min-width:40px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh)}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:2px 14px;font-size:.82rem;font-weight:600;background:var(--card)}
+.sec-h{display:flex;align-items:center;gap:12px;margin:34px 0 14px}.sec-h h2{font-size:1.35rem;color:var(--mink)}.sec-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.hint{font-size:.82rem;color:var(--mute)}
+.badge{display:inline-block;font-size:.78rem;padding:2px 10px;border-radius:999px;background:var(--sand);color:var(--mink);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--ms);border-color:var(--ms);color:#fff}.btn.done{background:var(--sand);color:var(--mink);border-color:var(--gold)}
+/* ===== المشهد المتحرك ===== */
+.scene{position:relative;overflow:hidden;border-radius:26px;isolation:isolate;background:#f6ead6;aspect-ratio:1.42/1;box-shadow:var(--sh)}
+.scene.wide{aspect-ratio:2.1/1}
+.scene .lyr{position:absolute;inset:-4%;will-change:transform;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.scene img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 26s ease-in-out infinite alternate;transform-origin:var(--ox,50%) var(--oy,60%)}
+@keyframes kb{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.07) translate(-1.2%,-.8%)}100%{transform:scale(1.12) translate(1%,-1.6%)}}
+.scene .sun{position:absolute;width:38%;aspect-ratio:1;top:-6%;inset-inline-start:8%;background:radial-gradient(circle,rgba(255,236,190,.75),rgba(255,236,190,0) 65%);mix-blend-mode:screen;animation:glow 6s ease-in-out infinite;pointer-events:none}
+@keyframes glow{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:.85;transform:scale(1.08)}}
+.scene .sweep{position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.38) 45%,transparent 60%);transform:translateX(120%);animation:sweep 9s ease-in-out infinite;mix-blend-mode:soft-light;pointer-events:none}
+@keyframes sweep{0%,55%{transform:translateX(120%)}100%{transform:translateX(-120%)}}
+.scene .spk{position:absolute;width:var(--s,14px);aspect-ratio:1;left:var(--x);top:var(--y);pointer-events:none;animation:tw var(--d,3.6s) ease-in-out infinite;animation-delay:var(--dl,0s);opacity:0}
+.scene .spk::before{content:"";position:absolute;inset:0;background:#fff3c4;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 6px rgba(255,220,140,.9))}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:.6}}
+.scene .mote{position:absolute;bottom:-10px;left:var(--x);width:6px;height:6px;border-radius:50%;background:rgba(255,240,200,.85);box-shadow:0 0 8px rgba(255,220,150,.9);animation:rise var(--d,12s) linear infinite;animation-delay:var(--dl,0s);pointer-events:none}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--dx,30px),-120vh);opacity:0}}
+.scene .vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 60%,rgba(92,14,37,.18));pointer-events:none}
+.scene .cap{position:absolute;inset-inline:0;bottom:0;padding:60px 26px 22px;background:linear-gradient(transparent,rgba(42,10,20,.72));color:#fff;z-index:2}
+.scene .cap h1,.scene .cap h2{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.scene .cap .tg{color:#f6e3b8;font-weight:600}
+.scene .fade{position:absolute;inset:-4%;opacity:0;transition:opacity 1.6s ease}
+.scene .fade.on{opacity:1}
+.scene .play{position:absolute;inset-inline-end:14px;top:14px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.75);color:var(--ms);font-weight:700}
+.scene.paused *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.scene *{animation:none!important}.scene .spk,.scene .mote{display:none}}
+/* ===== الرئيسية ===== */
+.hero{margin-top:20px}
+.hero .cap h1{font-size:clamp(2.2rem,6vw,3.8rem)}
+.grid2{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.vcard{display:block;text-decoration:none;color:inherit;overflow:hidden;transition:transform .2s}
+.vcard:hover{transform:translateY(-3px)}
+.vcard .thumb{aspect-ratio:2/1;overflow:hidden;position:relative}
+.vcard .thumb img{width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.vcard:hover .thumb img{transform:scale(1.08)}
+.vcard .in{padding:16px 20px 20px}.vcard h3{font-size:1.7rem;color:var(--mink)}
+.progress{height:8px;background:var(--sand);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--ms))}
+.seg{display:flex;gap:6px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;flex-wrap:wrap}
+.seg button{flex:1 1 120px;border:0;background:transparent;border-radius:13px;padding:8px 10px;min-height:48px;font-weight:600;color:var(--mute);line-height:1.3}
+.seg button small{display:block;font-weight:400;font-size:.74rem}
+.seg button.on{background:var(--ms);color:#fff}.seg button:disabled{opacity:.4;cursor:default}
+.how{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}.how .card{padding:18px}
+.how b{display:block;font-family:"El Messiri";color:var(--mink);font-size:1.1rem}.how span{color:var(--mute);font-size:.92rem}
+/* ===== الرحلة ===== */
+.journey{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.st{display:block;text-decoration:none;color:inherit;overflow:hidden;position:relative;transition:transform .2s}
+.st:hover{transform:translateY(-3px)}
+.st .ph{aspect-ratio:1.6/1;overflow:hidden}.st .ph img{width:100%;height:100%;object-fit:cover;transition:transform 5s}
+.st:hover .ph img{transform:scale(1.1)}
+.st .in{padding:12px 16px 16px}.st .n{font-family:"El Messiri";font-size:.85rem;color:var(--rose);font-weight:600}
+.st h3{font-size:1.2rem;color:var(--mink)}.st .tg{color:var(--mute);font-size:.88rem;line-height:1.6;display:block}
+.stamp{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:2px dashed var(--line);color:var(--mute);font-size:.75rem;background:var(--card);font-weight:700}
+.stamp.got{border:2px solid var(--gold);background:var(--ms);color:#f6e3b8}
+.st .stamp{position:absolute;top:10px;inset-inline-start:10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+/* ===== الأسبوع ===== */
+.crumb{font-size:.88rem;color:var(--mute);margin:16px 0 10px}.crumb a{color:var(--mute)}
+.wkhead .cap h1{font-size:clamp(2rem,5.5vw,3.3rem)}
+.wkhead .meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.wkhead .meta span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 12px;font-size:.82rem;color:#fff}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 14px}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:10px 16px;min-height:48px;font-weight:600;display:flex;gap:8px;align-items:center;color:var(--mute)}
+.tabs button.on{background:var(--ms);color:#fff;border-color:var(--ms)}
+.tabs button .ok{font-size:.8rem;color:var(--gold)}
+.act{padding:24px}
+.act .kind{font-family:"El Messiri";color:var(--rose);font-weight:600}
+.act h2{font-size:1.9rem;color:var(--mink)}
+.facts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));margin:16px 0}
+.facts div{background:var(--sand2);border-radius:14px;padding:10px 14px}.facts small{display:block;color:var(--mute);font-size:.78rem}.facts b{font-weight:600}
+details.more{margin:6px 0 4px;border:1px solid var(--line);border-radius:16px;background:var(--sand2)}
+details.more summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--mink);list-style:none;display:flex;gap:8px;align-items:center;min-height:48px}
+details.more summary::before{content:"+";width:24px;height:24px;border-radius:50%;background:var(--card);display:grid;place-items:center;color:var(--ms)}
+details.more[open] summary::before{content:"−"}
+details.more .body{padding:0 18px 14px}
+.blk{margin-top:22px}.blk>h3{font-size:1.2rem;color:var(--mink);display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.blk>h3::before{content:"";width:6px;height:22px;border-radius:4px;background:var(--ms)}
+.tx p{margin:.35em 0}.tx .sh{font-family:"El Messiri";font-weight:700;color:var(--mink);font-size:1.12rem;margin:1.1em 0 .3em;padding:6px 14px;background:var(--sand2);border-radius:12px;border-inline-start:4px solid var(--gold)}
+.tx .say{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:8px 16px;margin:.5em 0;position:relative;box-shadow:var(--sh)}
+.tx .say::before{content:"🗨";margin-inline-end:6px;opacity:.6}
+.tx .ay{font-family:"Amiri Quran","Amiri",serif;color:var(--mink);font-size:1.45rem;line-height:2.3;text-align:center;background:linear-gradient(var(--sand2),var(--card));border:1px solid var(--gold);border-radius:18px;padding:12px 18px;margin:.6em 0}
+.tx .q{font-family:"Amiri Quran","Amiri",serif;color:var(--mink);font-size:1.18em}
+.tx .h{color:var(--rose);font-weight:600}
+.tx .rf{font-size:.8rem;color:var(--mute)}
+.tx .li{position:relative;padding-inline-start:18px}.tx .li::before{content:"";position:absolute;inset-inline-start:2px;top:.8em;width:7px;height:7px;border-radius:50%;background:var(--rose)}
+.tx .ans{color:var(--rose);font-weight:600}
+table.xt{width:100%;border-collapse:collapse;font-size:.94rem;margin:.6em 0}table.xt td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}table.xt td:first-child{background:var(--sand2);font-weight:600;width:32%}
+.pages{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.pages img{width:100%;border-radius:16px;border:1px solid var(--line);box-shadow:var(--sh);cursor:zoom-in;background:#fff}
+.src{font-size:.78rem;color:var(--mute);margin-top:18px;word-break:break-word}
+/* بطاقات الوفاء */
+.goal{margin:18px 0 0;background:var(--sand2);border-radius:20px;padding:30px 22px 18px;position:relative;text-align:center}
+.goal .lbl{position:absolute;top:-16px;inset-inline:0;margin:auto;width:max-content;background:var(--ms);color:#fff;font-family:"El Messiri";font-weight:700;padding:4px 22px;border-radius:999px}
+.steps{display:grid;gap:14px}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:20px 22px;background:var(--sand2);border:1px solid var(--line);border-radius:20px}
+.step .num{width:44px;height:44px;border-radius:50%;background:var(--ms);color:#fff;display:grid;place-items:center;font-family:"El Messiri";font-weight:700;font-size:1.2rem;box-shadow:0 0 0 4px var(--card),0 0 0 5px var(--gold)}
+.step h3{font-size:1.3rem;color:var(--mink)}.step p{margin:6px 0 0}.step ul{margin:8px 0 0;padding-inline-start:20px}
+.ayah{font-family:"Amiri Quran","Amiri",serif;font-size:1.6rem;line-height:2.3;color:var(--mink);margin:6px 0 0}
+.msg{margin-top:16px;background:var(--ms);color:#fbeee6;border-radius:24px;padding:26px 22px;text-align:center}.msg .disp{color:#f1cf8a;font-size:1.2rem;font-weight:700}.msg p{margin:8px 0 0;font-size:1.1rem;font-weight:500}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:26px 0 40px;flex-wrap:wrap}
+footer{color:var(--mute);font-size:.8rem;text-align:center;padding:24px 0 40px}
+.letters{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.letters button{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:10px;text-align:center;font-weight:600;color:var(--mink)}
+.letters img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:12px;margin-bottom:8px}
+/* عارض الصور */
+#lb{position:fixed;inset:0;z-index:120;background:rgba(20,8,12,.88);display:none;align-items:center;justify-content:center;padding:20px}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;border-radius:12px;background:#fff}
+#lb button{position:absolute;top:14px;inset-inline-end:14px}
+/* العرض */
+#show{position:fixed;inset:0;z-index:100;background:var(--paper);display:none;flex-direction:column}#show.on{display:flex}
+#show .top{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-bottom:1px solid var(--line);gap:10px}
+#show .stage{flex:1;display:grid;place-items:center;padding:3vh 6vw;overflow:auto}
+#show .slide{max-width:1050px;width:100%;text-align:center;animation:sIn .45s ease}
+@keyframes sIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#show .kick{font-family:"El Messiri";color:var(--rose);font-size:clamp(1rem,2.2vw,1.5rem);font-weight:600}
+#show h2{font-size:clamp(2rem,5.5vw,4rem);color:var(--mink);font-weight:700}
+#show .big{font-size:clamp(1.15rem,2.6vw,2rem);line-height:1.8;font-weight:500;text-align:start}
+#show .big p{margin:.25em 0}#show .big .ay{font-size:1.4em}
+#show .simg{max-height:62vh;max-width:100%;border-radius:20px}
+#show .bottom{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-top:1px solid var(--line);gap:10px;flex-wrap:wrap}
+#show .dots{display:flex;gap:5px;flex-wrap:wrap;max-width:50%}#show .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}#show .dots i.on{background:var(--ms)}
+@media(max-width:640px){.step{grid-template-columns:minmax(0,1fr)}.act{padding:18px}.scene{aspect-ratio:1.1/1}.scene.wide{aspect-ratio:1.2/1}}
+@media print{header.top,.actions,.pager,.crumb,footer,#show,#lb,.tabs,.noprint,.scene .play{display:none!important}
+ body{background:#fff;color:#000;font-size:11.5pt}.card,.step{box-shadow:none}details.more{border:0}details.more>*:not(summary){display:block}
+ .scene{max-height:8cm;aspect-ratio:auto}.scene *{animation:none!important}.scene .spk,.scene .mote,.scene .sweep{display:none}.pages img{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="12" width="30" height="23" rx="6" fill="#75122f"/><path d="M14 12V9a6 6 0 0 1 12 0v3" stroke="#75122f" stroke-width="3" fill="none"/><rect x="5" y="19" width="30" height="3.5" fill="#b8893f"/><path d="M20 15.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#f1cf8a"/></svg>حقيبة القيم</a>
+<nav class="main" id="nav"></nav>
+<div class="tools"><button class="ib" id="fsm" aria-label="تصغير الخط">أ−</button><button class="ib" id="fsp" aria-label="تكبير الخط">أ+</button><button class="ib" id="thm" X</div>
+</div></header>
+<main id="app"></main>
+<div id="lb" role="dialog" aria-modal="true" aria-label="عرض الصفحة"><img alt=""><button class="btn" id="lbx">إغلاق ✕</button></div>
+<div id="show" role="dialog" aria-modal="true" aria-label="وضع العرض">
+<div class="top"><b class="disp" id="showTitle"></b><div style="display:flex;gap:6px"><button class="ib" id="showFull" aria-label="ملء الشاشة">⛶</button><button class="btn" id="showClose">إغلاق ✕</button></div></div>
+<div class="stage" id="showStage"></div>
+<div class="bottom"><button class="btn" id="prev">→ السابق</button><div class="dots" id="dots"></div><button class="btn pri" id="next">التالي ←</button><span class="hint" style="width:100%;text-align:center">الأسهم للتنقل · Esc للخروج</span></div>
+</div>
+<script>
+/* =====================================================================
+   محتوى الحقيبة: النصوص منقولة كما هي من ملفات الحقيبة الأصلية (Word وPDF).
+   صفحات «زاد المربي» ورسائل المربي معروضة كصور من الأصل نفسه.
+   لإضافة قيمة: أضيفي كائنها إلى DATA.values والقالب ثابت.
+   ===================================================================== */
+const DATA = {
+  meta: { title: "حقيبة القيم", tagline: "قيمٌ نغرسها، ورحلةٌ نعيشها", program: "زاد المربي" },
+  audiences: [
+    { id: "edu-prim", name: "المربي", sub: "المرحلة الابتدائية" },
+    { id: "edu-upper", name: "المربي", sub: "المراحل العليا" },
+    { id: "p13", name: "الابتدائية", sub: "(١-٣)" },
+    { id: "p46", name: "الابتدائية", sub: "(٤-٦)" },
+    { id: "mid", name: "الإعدادية", sub: "" },
+    { id: "sec", name: "الثانوية", sub: "" }
+  ],
+  values: [/*SIDQ*/, /*WAFA*/]
+};
+/* ======================= نهاية المحتوى ======================= */
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const ACT = { assembly: ["الطابور الصباحي", "🌅"], sub: ["حصة احتياط", "📘"], lib: ["حصة مكتبية", "📚"], break: ["نشاط الاستراحة", "🎈"], radio: ["الإذاعة", "🎙️"] };
+const ORDER = ["assembly", "sub", "lib", "break", "radio"];
+const S = { aud: "edu-prim", done: {}, fs: 17, tab: {}, db: null, uid: null };
+let mem = null; try { mem = window.localStorage; mem.setItem("_t", "1"); } catch { mem = null; }
+const load = k => { try { return JSON.parse(mem?.getItem("hq2." + k) || "null"); } catch { return null; } };
+const save = (k, v) => { try { mem?.setItem("hq2." + k, JSON.stringify(v)); } catch { } };
+Object.assign(S, { aud: load("aud") || S.aud, done: load("done") || {}, fs: load("fs") || 17 });
+const th = load("theme"); if (th) document.documentElement.dataset.theme = th;
+document.documentElement.style.setProperty("--fs", S.fs + "px");
+(async () => { try {
+  const C = window.claude; if (!C?.use) return;
+  const [db, user] = await Promise.all([C.use("db"), C.use("user")]); if (!db || !user) return;
+  const id = await user.id(); if (!id) return; S.db = db; S.uid = id;
+  const sn = await db.doc(`data/users/${id}/progress`).get();
+  if (sn.exists) { const d = sn.data(); S.done = { ...S.done, ...(d.done || {}) }; if (d.aud) S.aud = d.aud; render(); }
+} catch { } })();
+let saveT; function persist() { save("done", S.done); save("aud", S.aud); if (!S.db) return; clearTimeout(saveT); saveT = setTimeout(() => S.db.doc(`data/users/${S.uid}/progress`).set({ done: S.done, aud: S.aud }).catch(() => { }), 600); }
+
+const val = id => DATA.values.find(v => v.id === id);
+const track = (v, a = S.aud) => v?.tracks?.[a] || [];
+const audName = a => { const x = DATA.audiences.find(z => z.id === a); return x ? `${x.name}${x.sub ? " · " + x.sub : ""}` : ""; };
+const wkey = (v, n, a = S.aud) => `${v}:${a}:${n}`;
+const akey = (v, n, t) => `${v}:${S.aud}:${n}:${t}`;
+const isEdu = a => a.startsWith("edu");
+const weekDone = (v, w) => isEdu(S.aud) || !w.acts ? !!S.done[wkey(v.id, w.n)] : ORDER.filter(t => w.acts[t]).every(t => S.done[akey(v.id, w.n, t)]);
+
+/* المشهد المتحرك من رسم الحقيبة */
+function rnd(seed) { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
+function scene(src, cap = "", cls = "", seed = 7) {
+  const r = rnd(seed); let fx = "";
+  for (let i = 0; i < 9; i++) fx += `<i class="spk" style="--x:${(8 + r() * 84).toFixed(1)}%;--y:${(6 + r() * 60).toFixed(1)}%;--s:${(10 + r() * 14).toFixed(0)}px;--d:${(2.8 + r() * 3).toFixed(1)}s;--dl:${(r() * 5).toFixed(1)}s"></i>`;
+  for (let i = 0; i < 8; i++) fx += `<i class="mote" style="--x:${(r() * 100).toFixed(1)}%;--d:${(9 + r() * 9).toFixed(1)}s;--dl:${(r() * 9).toFixed(1)}s;--dx:${(r() * 80 - 40).toFixed(0)}px"></i>`;
+  return `<div class="scene ${cls}" data-scene><div class="lyr"><img src="${esc(src)}" alt="" style="--ox:${(30 + r() * 40).toFixed(0)}%;--oy:${(40 + r() * 30).toFixed(0)}%"></div><div class="sun"></div><div class="sweep"></div>${fx}<div class="vig"></div><button class="play noprint" data-act="pause" aria-label="إيقاف الحركة">❚❚</button>${cap ? `<div class="cap">${cap}</div>` : ""}</div>`;
+}
+document.addEventListener("pointermove", e => {
+  const sc = e.target.closest?.("[data-scene]"); if (!sc) return;
+  const b = sc.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
+  sc.querySelector(".lyr").style.transform = `translate(${(-x * 14).toFixed(1)}px,${(-y * 10).toFixed(1)}px)`;
+});
+document.addEventListener("pointerout", e => { const sc = e.target.closest?.("[data-scene]"); if (sc && !sc.contains(e.relatedTarget)) sc.querySelector(".lyr").style.transform = ""; });
+
+/* تنسيق نص الأصل دون تغيير كلماته */
+function inl(t) {
+  return esc(t).replace(/﴿[^﴾]*﴾/g, m => `<span class="q">${m}</span>`).replace(/«[^»]{2,}»/g, m => `<span class="h">${m}</span>`).replace(/\[[^\]]{2,40}\]/g, m => `<span class="rf">${m}</span>`);
+}
+const HEAD = /^(أولًا|أولاً|ثانيًا|ثانياً|ثالثًا|ثالثاً|رابعًا|رابعاً|خامسًا|خامساً|سادسًا|سادساً|سابعًا|سابعاً|ثامنًا|الختام|الخاتمة|المقدمة|التمهيد|التهيئة|النشاط\s|الفقرة|المشهد|الموقف\s|المحطة|البطاقة|\d{1,2}\s?[-–.)]\s?\S)/;
+function fmt(text) {
+  return String(text || "").split("\n").map(l => l.trim()).filter(Boolean).map(l => {
+    if (/^﴿[^﴾]*﴾\s*(\[[^\]]+\])?$/.test(l) || (/^﴿/.test(l) && l.length > 30)) return `<div class="ay">${inl(l)}</div>`;
+    if (/^\[[^\]]+\]$/.test(l)) return `<p class="rf" style="text-align:center">${esc(l)}</p>`;
+    if (/^«[^»]+»\.?$/.test(l) || /^"[^"]+"\.?$/.test(l)) return `<p class="say">${inl(l)}</p>`;
+    if (HEAD.test(l) && l.length < 90) return `<p class="sh">${inl(l)}</p>`;
+    if (/^[•\-–]\s/.test(l)) return `<p class="li">${inl(l.replace(/^[•\-–]\s/, ""))}</p>`;
+    return `<p>${inl(l)}</p>`;
+  }).join("");
+}
+
+function nav() {
+  const b = (location.hash.slice(1) || "home").split("-")[0];
+  $("#nav").innerHTML = [["home", "الرئيسية"], ["values", "القيم"], ["sources", "المصادر"]].map(([k, t]) => `<a href="#${k}" class="${b === k || (k === "values" && ["value", "week"].includes(b)) ? "on" : ""}">${t}</a>`).join("");
+}
+function render() {
+  nav(); const [b, ...r] = (location.hash.slice(1) || "home").split("-"); const app = $("#app");
+  app.innerHTML = b === "value" ? vValue(r[0]) : b === "week" ? vWeek(r[0], +r[1]) : b === "values" ? vValues() : b === "sources" ? vSources() : vHome();
+  startHero();
+}
+addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
+function audSeg(v) {
+  return `<div class="seg" role="group" aria-label="الجمهور">${DATA.audiences.map(a => { const has = !v || track(v, a.id).length; return `<button data-aud="${a.id}" class="${S.aud === a.id ? "on" : ""}" ${has ? "" : "disabled title='غير متوفر لهذه القيمة بعد'"}>${esc(a.name)}<small>${esc(a.sub || " ")}</small></button>`; }).join("")}</div>`;
+}
+function valueCards() {
+  return `<div class="grid2">${DATA.values.map(v => { const t = track(v); const d = t.filter(w => weekDone(v, w)).length; const auds = Object.keys(v.tracks).length;
+    return `<a class="card vcard" href="#value-${v.id}"><div class="thumb">${scene(v.cover, "", "", v.id.length * 13)}</div><div class="in"><span class="badge">${esc(v.journey)}</span>
+    <h3 style="margin-top:8px">قيمة ${esc(v.name)}</h3><p class="hint" style="margin:.2rem 0 10px">${esc(v.summary)}</p>
+    <div class="hint">${AR(auds)} ${auds > 2 ? "فئات" : "فئة"} · ثماني محطات${t.length ? ` · ${AR(d)} من ${AR(t.length)} لـ ${esc(audName(S.aud))}` : ""}</div>${t.length ? `<div class="progress" style="margin-top:8px"><i style="width:${d / t.length * 100}%"></i></div>` : ""}</div></a>`; }).join("")}</div>`;
+}
+let heroT;
+function startHero() {
+  clearInterval(heroT); const h = $("#heroScene"); if (!h || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const srcs = DATA.values.flatMap(v => Object.values(v.tracks).flat().map(w => w.scene)).filter((s, i, a) => s && a.indexOf(s) === i);
+  let k = 0; const lyr = h.querySelector(".lyr");
+  heroT = setInterval(() => { if (!document.body.contains(h)) return clearInterval(heroT); if (h.classList.contains("paused")) return;
+    k = (k + 1) % srcs.length; const im = new Image(); im.src = srcs[k]; im.onload = () => { const f = document.createElement("div"); f.className = "fade"; f.innerHTML = `<img src="${esc(srcs[k])}" alt="" style="width:100%;height:100%;object-fit:cover">`; lyr.append(f); requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add("on"))); setTimeout(() => { while (lyr.children.length > 2) lyr.children[1].remove(); }, 1800); }; }, 6500);
+}
+function vHome() {
+  const hero = scene(DATA.values[0].tracks["edu-upper"][0].scene, `<span class="pill" style="background:rgba(255,255,255,.15);color:#f6e3b8;border-color:#f6e3b8">${esc(DATA.meta.program)}</span><h1 style="margin-top:10px">${esc(DATA.meta.title)}</h1><div class="tg">${esc(DATA.meta.tagline)}</div>`, "wide", 3).replace('data-scene', 'data-scene id="heroScene"');
+  return `<div class="wrap"><section class="hero">${hero}</section>
+  <div class="sec-h"><h2>من أنت؟</h2></div>${audSeg(null)}<p class="hint" style="margin:6px 4px 0">تتذكّر الحقيبة اختيارك، ويمكنك تغييره من أي صفحة.</p>
+  <div class="sec-h"><h2>القيم</h2></div>${valueCards()}
+  <div class="sec-h"><h2>كيف تستعمل الحقيبة</h2></div>
+  <div class="how"><div class="card"><b>١. اختر القيمة</b><span>لكل قيمة رحلة من ثماني محطات، محطة لكل أسبوع.</span></div>
+  <div class="card"><b>٢. افتح محطة الأسبوع</b><span>للمربي: صفحتا «زاد المربي». وللمراحل: الطابور الصباحي، وحصة الاحتياط، والحصة المكتبية، ونشاط الاستراحة.</span></div>
+  <div class="card"><b>٣. اعرض أو اطبع</b><span>وضع العرض للصف خطوة بخطوة بالأسهم، والطباعة بصفحة مرتبة.</span></div>
+  <div class="card"><b>٤. اجمع الأختام</b><span>علّم كل نشاط بعد تقديمه، فتكتمل المحطة ويظهر ختمها.</span></div></div></div>
+  <footer>${AR(DATA.values.length)} قيم · النصوص منقولة كما هي من ملفات الحقيبة الأصلية</footer>`;
+}
+function vValues() { return `<div class="wrap"><div class="sec-h" style="margin-top:26px"><h2>القيم</h2></div>${valueCards()}</div>`; }
+function vValue(id) {
+  const v = val(id); if (!v) return vHome(); const t = track(v); const d = t.filter(w => weekDone(v, w)).length;
+  return `<div class="wrap"><div class="crumb"><a href="#values">القيم</a> / قيمة ${esc(v.name)}</div>
+  ${scene(v.cover, `<span class="pill" style="background:rgba(255,255,255,.15);color:#f6e3b8;border-color:#f6e3b8">${esc(v.journey)}</span><h1 style="margin-top:8px;font-size:clamp(2rem,5vw,3.2rem)">قيمة ${esc(v.name)}</h1><div class="tg">${esc(v.summary)}</div>`, "wide", id.length * 5)}
+  <div style="margin-top:16px">${audSeg(v)}</div>
+  ${t.length ? `<div class="sec-h"><h2>محطات الرحلة · ${esc(audName(S.aud))}</h2></div>
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><div class="progress" style="flex:1"><i style="width:${d / t.length * 100}%"></i></div><span class="hint">${AR(d)} من ${AR(t.length)} أختام</span></div>
+  <div class="journey">${t.map(w => { const g = weekDone(v, w); return `<a class="card st" href="#week-${v.id}-${w.n}"><div class="ph"><img src="${esc(w.scene)}" alt="" loading="lazy"></div><span class="stamp ${g ? "got" : ""}">${g ? "✓" : AR(w.n)}</span>
+    <div class="in"><span class="n">${esc(w.week)} · ${esc(w.domain)}</span><h3>${esc(w.title)}</h3><span class="tg">${esc(w.tagline)}</span>${w.acts ? `<span class="hint">${ORDER.filter(x => w.acts[x]).map(x => ACT[x][1]).join(" ")} ${AR(ORDER.filter(x => w.acts[x]).length)} أنشطة</span>` : ""}</div></a>`; }).join("")}</div>`
+  : `<div class="card" style="padding:36px;text-align:center;margin-top:20px"><h2 style="color:var(--mink)">محتوى ${esc(audName(S.aud))} غير متوفر لهذه القيمة بعد</h2><p class="hint">اختر فئة أخرى من الأعلى.</p></div>`}
+  ${v.letters ? `<div class="sec-h"><h2>رسائل المربي</h2></div><div class="letters">${v.letters.map(l => `<button data-zoom="${esc(l.img)}"><img src="${esc(l.img)}" alt="" loading="lazy">${esc(l.t)}</button>`).join("")}</div>` : ""}
+  <p class="src">المصدر: ${esc(v.source || "")}</p></div><footer>${esc(DATA.meta.title)}</footer>`;
+}
+function actView(v, w, t) {
+  const a = w.acts[t]; const k = akey(v.id, w.n, t), got = S.done[k];
+  const head = `<span class="kind">${ACT[t][1]} ${ACT[t][0]}</span>`;
+  const doneBtn = `<button class="btn ${got ? "done" : ""}" data-act="done" data-k="${esc(k)}" aria-pressed="${!!got}">${got ? "✓ قدّمته" : "علّم أني قدّمته"}</button>`;
+  if (a.pagesOnly) return `<section class="card act">${head}<h2>${ACT[t][0]} · ${esc(w.week)}</h2><p class="hint">هذا النشاط متوفر في الأصل بصيغة PDF فقط، فيُعرض كما هو.</p>
+    <div class="actions noprint">${doneBtn}</div><div class="pages" style="margin-top:14px">${a.pagesOnly.map(p => `<img src="${esc(p)}" alt="صفحة من الملف الأصلي" loading="lazy" data-zoom="${esc(p)}">`).join("")}</div></section>`;
+  const fact = (l, x) => x ? `<div><small>${l}</small><b>${esc(x)}</b></div>` : "";
+  const blk = (l, x, open) => x ? `<div class="blk"><h3>${l}</h3><div class="tx">${fmt(x)}</div></div>` : "";
+  const more = (l, x) => x ? `<details class="more"><summary>${l}</summary><div class="body tx">${fmt(x)}</div></details>` : "";
+  return `<section class="card act">${head}<h2>${inl(a.title || ACT[t][0])}</h2>
+  <div class="facts">${fact("المستوى المستهدف", a.level)}${fact("المدة", a.time)}${fact("المسؤول / المنفذ", a.resp)}${fact("الفئة", a.aud)}</div>
+  ${a.summary ? `<div class="tx" style="background:var(--sand2);border-radius:16px;padding:12px 16px">${fmt(a.summary)}</div>` : ""}
+  <div class="actions noprint"><button class="btn pri" data-act="show" data-t="${t}">▶ وضع العرض</button><button class="btn" data-act="print">🖨 طباعة</button>${doneBtn}</div>
+  <div style="margin-top:14px">${more("الأهداف والمعايير", [a.std, a.goals].filter(Boolean).join("\n"))}${more("الوسائل والاستراتيجيات", [a.tools, a.strat].filter(Boolean).join("\n"))}${more("قبل البدء", a.before)}</div>
+  ${blk("ملخص الكتاب", a.book)}${blk(t === "assembly" ? "محتوى الطابور" : "خطوات التنفيذ", a.steps)}
+  ${a.extra ? `<div class="blk"><h3>مواقف</h3><table class="xt">${a.extra.map(r => `<tr>${r[0] ? `<td>${inl(r[0])}</td><td>${fmt(r[1])}</td>` : `<td colspan="2">${fmt(r[1])}</td>`}</tr>`).join("")}</table></div>` : ""}
+  ${blk("السلوك المطلوب من الطالب اليوم", a.behav)}${blk("ملاحظات", a.notes)}
+  <p class="src">المصدر: ${esc(a.src)}</p></section>`;
+}
+function vWeek(vid, n) {
+  const v = val(vid); const t = track(v); const w = t.find(x => x.n === n); if (!w) return v ? vValue(vid) : vHome();
+  const prev = t.find(x => x.n === n - 1), next = t.find(x => x.n === n + 1);
+  const cap = `<div class="meta"><span>🗓️ ${esc(w.week)}</span><span>${esc(w.domain)}</span><span>👥 ${esc(audName(S.aud))}</span></div><h1>${esc(w.title)}</h1><div class="tg">${esc(w.tagline)}</div>`;
+  let body = "";
+  if (w.acts) {
+    const types = ORDER.filter(x => w.acts[x]); const cur = types.includes(S.tab[vid + n]) ? S.tab[vid + n] : types[0];
+    body = `<div class="tabs noprint" role="tablist">${types.map(x => `<button role="tab" aria-selected="${x === cur}" class="${x === cur ? "on" : ""}" data-tab="${x}">${ACT[x][1]} ${ACT[x][0]}${S.done[akey(vid, n, x)] ? ` <span class="ok">✓</span>` : ""}</button>`).join("")}</div>${actView(v, w, cur)}`;
+  } else {
+    const got = S.done[wkey(vid, n)];
+    body = `<div class="actions noprint">${w.goal ? `<button class="btn pri" data-act="show">▶ وضع العرض</button>` : ""}<button class="btn" data-act="print">🖨 طباعة</button><button class="btn ${got ? "done" : ""}" data-act="done" data-k="${esc(wkey(vid, n))}">${got ? "✓ قدّمتها وحصلت على الختم" : "علّم أني قدّمتها"}</button></div>`;
+    if (w.goal) body += `<div class="goal"><span class="lbl">ماذا نغرس؟</span><p style="margin:0;font-weight:500">${esc(w.goal)}</p></div>
+      <div class="sec-h"><h2>⏳ دليلك في دقيقة</h2></div><div class="steps">
+      <div class="step"><span class="num">١</span><div><h3>العبوا 🎮</h3><p>${esc(w.play)}</p><span class="badge" style="margin-top:8px">لعبة «${esc(w.game)}»</span></div></div>
+      <div class="step"><span class="num">٢</span><div><h3>تحاوروا 💬</h3><ul>${w.talk.map(q => `<li>${esc(q)}</li>`).join("")}</ul></div></div>
+      <div class="step"><span class="num">٣</span><div><h3>استضيئوا بالوحي 📖</h3><p class="ayah">﴿${esc(w.ayah)}﴾</p><span class="hint">[${esc(w.ref)}]</span></div></div>
+      <div class="step"><span class="num">٤</span><div><h3>عيشوها 🏡</h3><p>${esc(w.live)}</p></div></div></div>
+      <section class="msg"><div class="disp">💡 رسالتنا اليوم</div><p>${esc(w.msg)}</p></section>`;
+    if (w.pages) body += `<div class="sec-h"><h2>صفحتا «زاد المربي» كما في الأصل</h2></div><div class="pages">${w.pages.map(p => `<img src="${esc(p)}" alt="صفحة من زاد المربي" loading="lazy" data-zoom="${esc(p)}">`).join("")}</div>`;
+  }
+  return `<div class="wrap"><div class="crumb"><a href="#values">القيم</a> / <a href="#value-${vid}">قيمة ${esc(v.name)}</a> / ${esc(w.week)}</div>
+  <div class="wkhead">${scene(w.scene, cap, "wide", n * 11 + vid.length)}</div>${body}
+  <div class="pager">${prev ? `<a class="btn" href="#week-${vid}-${prev.n}">→ ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a class="btn" href="#week-${vid}-${next.n}">${esc(next.title)} ←</a>` : `<a class="btn" href="#value-${vid}">العودة إلى الرحلة</a>`}</div></div>`;
+}
+function vSources() {
+  return `<div class="wrap"><div class="sec-h" style="margin-top:26px"><h2>المصادر</h2></div>${DATA.values.map(v => `<div class="card" style="padding:20px;margin-bottom:14px"><h3 style="color:var(--mink)">قيمة ${esc(v.name)}</h3><p>${esc(v.source || "")}</p>
+  ${(v.refs || []).map(r => `<a class="btn" href="${esc(r.file)}" target="_blank" rel="noopener">📄 ${esc(r.t)}</a>`).join(" ")}</div>`).join("")}
+  <p class="hint">النصوص منقولة كما هي من الملفات الأصلية دون إعادة صياغة. صفحات «زاد المربي» ورسائل المربي معروضة كصور من الأصل حفاظاً على دقة النص والتصميم. المشاهد المتحركة مأخوذة من رسوم الحقيبة نفسها.</p></div><footer>${esc(DATA.meta.title)}</footer>`;
+}
+/* وضع العرض */
+let SL = [], si = 0;
+function chunk(text, max = 7) { const ls = String(text || "").split("\n").map(x => x.trim()).filter(Boolean); const out = []; let cur = [];
+  for (const l of ls) { if ((HEAD.test(l) && l.length < 90 && cur.length) || cur.length >= max) { out.push(cur); cur = []; } cur.push(l); } if (cur.length) out.push(cur); return out; }
+function slidesAct(v, w, t) {
+  const a = w.acts[t], s = [];
+  s.push(`<div class="slide"><img class="simg" src="${esc(w.scene)}" alt=""><div class="kick" style="margin-top:12px">${ACT[t][0]} · ${esc(w.week)}</div><h2>${inl(a.title || "")}</h2></div>`);
+  if (a.book) chunk(a.book, 6).forEach(c => s.push(`<div class="slide"><div class="kick">ملخص الكتاب</div><div class="big tx">${fmt(c.join("\n"))}</div></div>`));
+  chunk(a.steps).forEach((c, i) => s.push(`<div class="slide"><div class="kick">${t === "assembly" ? "محتوى الطابور" : "خطوات التنفيذ"}</div><div class="big tx">${fmt(c.join("\n"))}</div></div>`));
+  if (a.behav) s.push(`<div class="slide"><div class="kick">السلوك المطلوب اليوم</div><div class="big tx">${fmt(a.behav)}</div></div>`);
+  return s;
+}
+function slidesWafa(v, w) { return [
+  `<div class="slide"><img class="simg" src="${esc(w.scene)}" alt=""><div class="kick" style="margin-top:12px">${esc(v.journey)} · ${esc(w.week)}</div><h2>${esc(w.title)}</h2></div>`,
+  `<div class="slide"><div class="kick">ماذا نغرس؟</div><div class="big" style="text-align:center">${esc(w.goal)}</div></div>`,
+  `<div class="slide"><div class="kick">١ · العبوا</div><h2>لعبة «${esc(w.game)}»</h2><div class="big">${esc(w.play)}</div></div>`,
+  ...w.talk.map((q, i) => `<div class="slide"><div class="kick">٢ · تحاوروا (${AR(i + 1)}/${AR(w.talk.length)})</div><div class="big" style="text-align:center;font-size:clamp(1.5rem,4vw,3rem)">${esc(q)}</div></div>`),
+  `<div class="slide"><div class="kick">٣ · استضيئوا بالوحي</div><p class="ayah" style="font-size:clamp(1.8rem,5vw,3.4rem)">﴿${esc(w.ayah)}﴾</p><span class="hint">[${esc(w.ref)}]</span></div>`,
+  `<div class="slide"><div class="kick">٤ · عيشوها</div><div class="big">${esc(w.live)}</div></div>`,
+  `<div class="slide"><section class="msg"><div class="disp">رسالتنا اليوم</div><p style="font-size:clamp(1.3rem,3vw,2.2rem)">${esc(w.msg)}</p></section></div>`]; }
+function openShow(title, slides) { SL = slides; si = 0; $("#showTitle").textContent = title; $("#show").classList.add("on"); draw(); $("#next").focus(); }
+function draw() { $("#showStage").innerHTML = SL[si]; $("#dots").innerHTML = SL.map((_, i) => `<i class="${i === si ? "on" : ""}"></i>`).join(""); $("#prev").disabled = si === 0; $("#next").textContent = si === SL.length - 1 ? "إنهاء ✓" : "التالي ←"; }
+function closeShow() { $("#show").classList.remove("on"); if (document.fullscreenElement) document.exitFullscreen?.(); }
+$("#next").onclick = () => si < SL.length - 1 ? (si++, draw()) : closeShow();
+$("#prev").onclick = () => { if (si > 0) { si--; draw(); } };
+$("#showClose").onclick = closeShow;
+$("#showFull").onclick = () => document.fullscreenElement ? document.exitFullscreen?.() : $("#show").requestFullscreen?.().catch(() => { });
+addEventListener("keydown", e => {
+  if ($("#lb").classList.contains("on") && e.key === "Escape") return $("#lb").classList.remove("on");
+  if (!$("#show").classList.contains("on")) return;
+  if (["ArrowLeft", " ", "PageDown"].includes(e.key)) { e.preventDefault(); $("#next").click(); }
+  else if (["ArrowRight", "PageUp"].includes(e.key)) { e.preventDefault(); $("#prev").click(); }
+  else if (e.key === "Escape") closeShow();
+});
+document.addEventListener("click", e => {
+  const z = e.target.closest("[data-zoom]"); if (z) { $("#lb img").src = z.dataset.zoom; $("#lb").classList.add("on"); $("#lbx").focus(); return; }
+  if (e.target.id === "lb" || e.target.id === "lbx") { $("#lb").classList.remove("on"); return; }
+  const a = e.target.closest("[data-aud]"); if (a && !a.disabled) { S.aud = a.dataset.aud; persist(); render(); return; }
+  const tb = e.target.closest("[data-tab]"); if (tb) { const r = location.hash.slice(1).split("-"); S.tab[r[1] + r[2]] = tb.dataset.tab; render(); return; }
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const r = location.hash.slice(1).split("-"); const v = val(r[1]); const w = v && track(v).find(x => x.n === +r[2]);
+  const act = b.dataset.act;
+  if (act === "pause") { b.closest("[data-scene]").classList.toggle("paused"); b.textContent = b.closest("[data-scene]").classList.contains("paused") ? "▶" : "❚❚"; e.preventDefault(); }
+  else if (act === "print") print();
+  else if (act === "done") { const k = b.dataset.k; S.done[k] ? delete S.done[k] : S.done[k] = Date.now(); persist(); render(); }
+  else if (act === "show" && w) openShow(`${w.title} · ${v.journey}`, w.acts ? slidesAct(v, w, b.dataset.t) : slidesWafa(v, w));
+});
+$("#fsp").onclick = () => { S.fs = Math.min(23, S.fs + 1); document.documentElement.style.setProperty("--fs", S.fs + "px"); save("fs", S.fs); };
+$("#fsm").onclick = () => { S.fs = Math.max(14, S.fs - 1); document.documentElement.style.setProperty("--fs", S.fs + "px"); save("fs", S.fs); };
+$("#thm").onclick = () => { const d = document.documentElement; const dark = d.dataset.theme ? d.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; d.dataset.theme = dark ? "light" : "dark"; save("theme", d.dataset.theme); };
+render();
+}
+</script>
+</body>
+</html>
