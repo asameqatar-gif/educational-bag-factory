@@ -162,44 +162,59 @@ main{padding-bottom:80px}
 .prog{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--m2))}
 details.more{border-top:1px solid var(--line);padding-top:8px}details.more summary{cursor:pointer;font-weight:700;color:var(--md);min-height:40px;display:flex;align-items:center}
 .pre{white-space:pre-line}
+/* اختيار القيمة ثم الصف */
+.pick{display:grid;gap:14px}
+.pk-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pk-bar b{color:var(--md);font-size:1.05rem;margin-inline-end:6px}
+.pk-row.off{opacity:.55}
+.pk-h{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--md);margin-bottom:8px}
+.pk-n{width:26px;height:26px;border-radius:50%;background:var(--md);color:#fff;display:grid;place-items:center;font-size:.85rem}
+.pk-vals{display:flex;gap:8px;flex-wrap:wrap}
+.pk-vals button{flex:1;min-width:120px;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);font:700 1.15rem "El Messiri",sans-serif;color:var(--md)}
+.pk-vals button.on{background:var(--md);border-color:var(--md);color:#fff}
+.pk-band{margin:6px 0}
+.pk-gr{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.pk-gr button{min-height:42px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--sand2);font-weight:600;color:var(--ink,#3a1520)}
+.pk-gr button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.pk-gr button:disabled{opacity:.4;cursor:not-allowed}
+.pick.big .pk-vals button{min-height:64px;font-size:1.35rem}
 /* وضع العرض */
-.show{position:fixed;inset:0;z-index:80;background:#3d0718;color:#fff;display:flex;flex-direction:column;padding:22px clamp(16px,5vw,70px)}
+.show{position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at top,#fffaf2,#f6ebdb 70%);color:#3a1520;display:flex;flex-direction:column;padding:22px clamp(16px,5vw,70px)}
 .show .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .show .body{flex:1;overflow:auto;font-size:clamp(1.2rem,2.6vw,2rem);line-height:1.9;padding:20px 0}
-.show .body .vq{font-family:"Amiri Quran",serif;color:#f8e2b4;text-align:center;font-size:1.25em}
-.show .body .q{color:#f8e2b4}
-.show .btn{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+.show .body .vq{font-family:"Amiri Quran",serif;color:#86163a;text-align:center;font-size:1.25em}
+.show .body .q{color:#86163a}
+.show .btn{background:#fff;color:#5e0f28;border-color:#e2cfb4}
 /* وضع الصف */
-.show .timer{background:rgba(255,255,255,.12);color:#fff}.show .body p{margin:0 0 10px}
-.show .btn.gold{background:#c99a45;border-color:#c99a45;color:#2b0610}
-.show .scn{color:#f8e2b4;font-size:1.3em;margin:4px 0 10px}.scn{color:var(--md);font-size:1.15rem;margin:14px 0 6px}
+.show .timer{background:#f1e3cf;color:#3a1520}.show .body p{margin:0 0 10px}
+.show .btn.gold{background:#86163a;border-color:#86163a;color:#fff}
+.show .scn{color:#86163a;font-size:1.3em;margin:4px 0 10px}.scn{color:var(--md);font-size:1.15rem;margin:14px 0 6px}
 .ans{background:color-mix(in srgb,var(--ok) 10%,var(--card));border-radius:10px;padding:2px 12px;color:var(--ok);font-weight:600}.ans::before{content:"الإجابة: ";font-size:.8rem}
-.show .answ .btn{font-size:1rem}.show .answ span{color:#bff0cf;font-weight:700}.show .blankln{opacity:.45;letter-spacing:4px}
-.groups{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.15)}
-.grp{background:rgba(255,255,255,.08);border-radius:16px;padding:8px 14px;display:flex;align-items:center;gap:10px}
-.grp .sc{font-family:"El Messiri";font-size:2rem;color:#f8e2b4;min-width:40px;text-align:center}.grp button{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;min-width:40px;min-height:40px;font-size:1.1rem;margin:0 2px}
+.show .answ .btn{font-size:1rem}.show .answ span{color:#2f7d4f;font-weight:700}.show .blankln{opacity:.45;letter-spacing:4px}
+.groups{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:10px 0;border-top:1px solid #e7d6bf}
+.grp{background:#fff;border:1px solid #eadccb;border-radius:16px;padding:8px 14px;display:flex;align-items:center;gap:10px}
+.grp .sc{font-family:"El Messiri";font-size:2rem;color:#86163a;min-width:40px;text-align:center}.grp button{border:0;background:#f1e3cf;color:#5e0f28;border-radius:10px;min-width:40px;min-height:40px;font-size:1.1rem;margin:0 2px}
 .pop{animation:pop .4s}@keyframes pop{50%{transform:scale(1.5)}}
 .cls .body{display:flex;align-items:center;justify-content:center}
-.c-dots{display:flex;gap:4px;flex-wrap:wrap}.c-dots button{border:0;background:rgba(255,255,255,.1);color:#f3dfe5;border-radius:999px;padding:6px 12px;font-size:.85rem;min-height:38px}.c-dots button.on{background:#f8e2b4;color:#3d0718;font-weight:700}
+.c-dots{display:flex;gap:4px;flex-wrap:wrap}.c-dots button{border:1px solid #e7d6bf;background:#fff;color:#6b4a50;border-radius:999px;padding:6px 12px;font-size:.85rem;min-height:38px}.c-dots button.on{background:#86163a;color:#fff;font-weight:700}
 .c-cover{position:relative;width:min(100%,1100px);aspect-ratio:3/2;max-height:72vh;border-radius:26px;overflow:hidden}.c-cover img{width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
-.c-cap{position:absolute;inset-inline:0;bottom:0;padding:120px 36px 30px;background:linear-gradient(180deg,transparent,rgba(48,6,20,.92))}.c-cap h1{font-size:clamp(2.4rem,7vw,5rem);color:#fff}.c-cap p{color:#f8e2b4;font-size:clamp(1.2rem,2.6vw,2rem);margin:0;font-weight:600}
+.c-cap{color:#fff;position:absolute;inset-inline:0;bottom:0;padding:120px 36px 30px;background:linear-gradient(180deg,transparent,rgba(48,6,20,.92))}.c-cap h1{font-size:clamp(2.4rem,7vw,5rem);color:#fff}.c-cap p{color:#86163a;font-size:clamp(1.2rem,2.6vw,2rem);margin:0;font-weight:600}
 .c-mid{width:min(100%,1000px);display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;animation:in .4s}
-.c-mid h1{font-size:clamp(2rem,5vw,3.4rem);color:#f8e2b4}.c-ico{width:84px;height:84px;border-radius:24px;background:rgba(255,255,255,.12);display:grid;place-items:center}.c-ico svg{width:46px;height:46px}
+.c-mid h1{font-size:clamp(2rem,5vw,3.4rem);color:#86163a}.c-ico{width:84px;height:84px;border-radius:24px;background:#f1e3cf;display:grid;place-items:center}.c-ico svg{width:46px;height:46px}
 .c-lead{font-size:clamp(1.2rem,2.6vw,1.9rem);line-height:1.8;margin:0}
 .c-row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
 .qr{background:#fff;padding:10px;border-radius:16px;line-height:0}.qr svg{width:190px;height:190px;display:block}
-.c-q{font-size:clamp(1.6rem,3.6vw,2.7rem);font-weight:700;line-height:1.7;background:rgba(255,255,255,.08);border-radius:28px;padding:26px 30px}
-.c-pick{background:rgba(255,255,255,.06);border-radius:20px;padding:10px 16px}.c-pick input{background:#fff;color:#3d0718;padding:6px 8px}
-.pickn{font-family:"El Messiri";font-size:3rem;color:#f8e2b4;min-width:90px;height:90px;border-radius:50%;border:3px solid #f8e2b4;display:grid;place-items:center}
-.c-ayah{font-family:"Amiri Quran",serif;font-size:clamp(2rem,5vw,3.6rem);line-height:2.1;color:#fff}.c-ayah .br{color:#f8e2b4}
-.c-ref{display:block;font-family:"IBM Plex Sans Arabic";font-size:1rem;color:#f3c6d1}
+.c-q{box-shadow:0 10px 30px rgba(134,22,58,.08);border:1px solid #eadccb;font-size:clamp(1.6rem,3.6vw,2.7rem);font-weight:700;line-height:1.7;background:#fff;border-radius:28px;padding:26px 30px}
+.c-pick{background:#fff;border-radius:20px;padding:10px 16px}.c-pick input{background:#fff;color:#3d0718;padding:6px 8px;border:1px solid #e2cfb4}
+.pickn{font-family:"El Messiri";font-size:3rem;color:#86163a;min-width:90px;height:90px;border-radius:50%;border:3px solid #86163a;display:grid;place-items:center}
+.c-ayah{font-family:"Amiri Quran",serif;font-size:clamp(2rem,5vw,3.6rem);line-height:2.1;color:#5e0f28}.c-ayah .br{color:#b48331}.c-ayah .br{color:#86163a}
+.c-ref{display:block;font-family:"IBM Plex Sans Arabic";font-size:1rem;color:#9a7a70}
 .c-had{font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:2;font-weight:600}
-.c-built{min-height:90px;width:100%;border:2px dashed rgba(255,255,255,.35);border-radius:22px;padding:14px;font-family:"Amiri Quran",serif;font-size:clamp(1.8rem,4vw,2.8rem);color:#f8e2b4;line-height:1.9}.c-built .hd{font-family:"IBM Plex Sans Arabic";font-weight:700}
+.c-built{min-height:90px;width:100%;border:2px dashed #d9c19c;border-radius:22px;padding:14px;font-family:"Amiri Quran",serif;font-size:clamp(1.8rem,4vw,2.8rem);color:#86163a;line-height:1.9}.c-built .hd{font-family:"IBM Plex Sans Arabic";font-weight:700}
 .c-tiles{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .ctile{font-family:"Amiri Quran",serif;font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.7;background:#fff;color:#5e0f28;border:0;border-radius:18px;padding:6px 22px;min-height:70px;box-shadow:0 6px 0 rgba(0,0,0,.25)}.ctile.hd{font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:clamp(1.2rem,2.6vw,1.7rem)}
 .ctile.bad{animation:shake .35s;background:#f7d6cf}
-.c-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;width:100%}.c-days button{border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;border-radius:18px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;font-size:clamp(.8rem,1.6vw,1.1rem);font-weight:600}.c-days button span{font-size:2rem;color:#f8e2b4}.c-days button.on{background:rgba(248,226,180,.2);border-color:#f8e2b4}
-.c-msg{font-size:clamp(1.6rem,3.8vw,2.8rem);font-weight:700;line-height:1.8;background:rgba(255,255,255,.08);border-radius:30px;padding:30px}
+.c-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;width:100%}.c-days button{border:2px solid #e2cfb4;background:#fff;color:#3a1520;border-radius:18px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;font-size:clamp(.8rem,1.6vw,1.1rem);font-weight:600}.c-days button span{font-size:2rem;color:#b48331}.c-days button.on{background:#fbeacc;border-color:#86163a}
+.c-msg{background:#86163a!important;color:#fff;font-size:clamp(1.6rem,3.8vw,2.8rem);font-weight:700;line-height:1.8;background:#fff;border-radius:30px;padding:30px}
 .conf{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden}.conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}@keyframes fall{to{top:110%;transform:rotate(720deg) translateX(60px)}}
 @media(max-width:600px){.c-days{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* الرسائل */
@@ -249,6 +264,23 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const app=$('#app'),layer=$('#layer');
 let G=null;const ACTS={};
 const TRACKS=[['sp','الصدق','المرحلة الابتدائية'],['su','الصدق','المراحل العليا'],['wf','الوفاء','المرحلة الابتدائية']];
+const VALS=[['sd','الصدق'],['wf','الوفاء']];
+const GRADES=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر'];
+const GBANDS=[['المرحلة الابتدائية',1,6],['المرحلة الإعدادية',7,9],['المرحلة الثانوية',10,12]];
+const gOK=(v,g)=>v==='wf'?g>=1&&g<=6:g>=1&&g<=12;
+const stOf=g=>g<=3?'p13':g<=6?'p46':g<=9?'mid':'sec';
+const trOf=(v,g)=>v==='wf'?'wf':g<=6?'sp':'su';
+const gName=g=>'الصف '+GRADES[g-1];
+function applySel(){if(S.val&&S.grade&&gOK(S.val,S.grade)){S.track=trOf(S.val,S.grade);S.stage=stOf(S.grade)}}
+function pickHTML(big){const v=S.val,g=S.grade;
+  if(!big&&!PKO&&!needPick())return `<div class="pk-bar"><span class="pk-n">١</span><b>${VALS.find(x=>x[0]===v)[1]}</b><span class="pk-n">٢</span><b>${gName(g)}</b><span style="flex:1"></span><button class="btn sm" data-a="pko">تغيير القيمة أو الصف</button></div>`;
+  return `<div class="pick ${big?'big':''}">
+  <div class="pk-row"><div class="pk-h"><span class="pk-n">١</span>اختر القيمة</div><div class="pk-vals">${VALS.map(([k,n])=>`<button class="${k===v?'on':''}" data-a="val" data-v="${k}">${n}</button>`).join('')}</div></div>
+  <div class="pk-row ${v?'':'off'}"><div class="pk-h"><span class="pk-n">٢</span>اختر الصف</div>${v?GBANDS.map(([b,a,z])=>`<div class="pk-band"><span class="small mute">${b}</span><div class="pk-gr">${Array.from({length:z-a+1},(_,i)=>a+i).map(n=>gOK(v,n)?`<button class="${n===g?'on':''}" data-a="grade" data-g="${n}">${GRADES[n-1]}</button>`:`<button disabled title="قيد الإعداد">${GRADES[n-1]}</button>`).join('')}</div></div>`).join('')+(v==='wf'?'<div class="small mute">رحلة الوفاء متاحة حاليًا للمرحلة الابتدائية، وبقية المراحل قيد الإعداد.</div>':''):'<div class="small mute">اختر القيمة أولًا لتظهر الصفوف.</div>'}</div></div>`}
+function selFromProfile(p){if(p.val&&p.grade){S.val=p.val;S.grade=p.grade}else if(p.track){S.val=p.track==='wf'?'wf':'sd';const st=p.stage||(p.track==='su'?'mid':'p13');S.grade=p.track==='su'?(st==='sec'?10:7):(st==='p46'?4:1)}applySel()}
+let PKO=false;
+function needPick(){return !(S.val&&S.grade&&gOK(S.val,S.grade))}
+function vPick(){return `<div class="card box" style="max-width:760px;margin:24px auto"><h2 style="color:var(--md);margin:0 0 4px">من أين نبدأ؟</h2><div class="mute" style="margin-bottom:14px">اختر القيمة التي تعلّمها، ثم الصف الذي تدرّسه، وستُفتح لك رحلته ومحطاته وأنشطته.</div>${pickHTML(true)}</div>`}
 const STAGES=[['p13','الابتدائية ١–٣','sp'],['p46','الابتدائية ٤–٦','sp'],['mid','الإعدادية','su'],['sec','الثانوية','su']];
 const TYPES={assembly:['الطابور الصباحي','#86163a','☀'],sub:['حصة الاحتياط','#b48331','✎'],lib:['الحصة المكتبية','#6b4f8a','📖'],break:['نشاط الاستراحة','#2f7d4f','✦'],radio:['الإذاعة المدرسية','#3b6e9e','◉']};
 const TORDER=['assembly','sub','lib','break','radio'];
@@ -258,7 +290,7 @@ const ROLES=['معلم / معلمة','مربٍّ / مربية','ولي أمر','
 const IC={play:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M7 12h4M9 10v4M16 11h.01M18 13h.01"/></svg>',talk:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>',book:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>',home:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8v10H3z"/><path d="M9 21v-6h6v6"/></svg>',bulb:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>',seed:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V11M12 11c0-4 3-7 8-7 0 5-3 7-8 7zM12 14c0-3-2.5-5-7-5 0 4 2.5 5 7 5z"/></svg>'};
 const STICONS=[IC.seed,IC.play,IC.talk,IC.book,IC.home,IC.bulb];
 let ANIM=false;
-const S={view:'home',track:'sp',week:null,step:0,stage:'p13',aweek:1,act:null,aStage:0,letter:null};
+const S={val:null,grade:null,view:'home',track:'sp',week:null,step:0,stage:'p13',aweek:1,act:null,aStage:0,letter:null};
 
 /* ===== التخزين: حساب Claude الشخصي، أو هذا الجهاز ===== */
 const LK='vb-edu-v1';
@@ -286,7 +318,7 @@ const store={mode:'local',items:{},uid:null,name:'',db:null,ready:false,q:{},
         for(const k in local){if(!it[k]||(it[k].t||0)<(local[k].t||0)){it[k]=local[k];this.db.collection('data/users/'+this.uid).doc(k).set(local[k]).catch(()=>{})}}
         try{localStorage.removeItem(LK)}catch(e){}
       }
-      if(this.mode==='cloud'){this.items=it;paintWho();rerenderSoft()}
+      if(this.mode==='cloud'){this.items=it;if(needPick())selFromProfile(it.profile||{});paintWho();rerenderSoft()}
     },e=>{clearTimeout(tm);this.mode='local';paintWho()});
   }};
 let flashT;function flash(){document.querySelectorAll('.saved').forEach(e=>{e.textContent=store.mode==='cloud'?'✓ حُفظ في حسابك':'✓ حُفظ على هذا الجهاز'});clearTimeout(flashT);flashT=setTimeout(()=>document.querySelectorAll('.saved').forEach(e=>e.textContent=''),2200)}
@@ -320,10 +352,11 @@ function after(){app.querySelectorAll('.scene img,.wcard img').forEach(i=>{i.one
 /* ===== الرئيسية ===== */
 function sparks(n){let h='';for(let i=0;i<n;i++)h+=`<i class="spark" style="left:${8+i*17%84}%;top:${10+(i*29)%60}%;animation-delay:${i*.7}s"></i>`;return h}
 function vHome(){
-  const p=store.get('profile');const t=p.track&&G.tracks[p.track]?p.track:S.track;const T=G.tracks[t];const w=nextWeek(t);
+  if(needPick())return vPick();
+  const p=store.get('profile');const t=S.track;const T=G.tracks[t];const w=nextWeek(t);
   const n=dispName();const done=trackDone(t);
   return `<section class="hero">
-   <div class="scene card"><img src="${w.img}" alt="">${sparks(5)}<div class="cap"><span class="chip">${esc(T.value)} · ${esc(T.stage)} · ${esc(w.week)}</span><h1 style="font-size:clamp(1.9rem,5vw,3rem);margin-top:8px">${esc(w.title)}</h1><div class="tg">${esc(w.tagline)}</div>
+   <div class="scene card"><img src="${w.img}" alt="">${sparks(5)}<div class="cap"><span class="chip">${esc(T.value)} · ${esc(gName(S.grade))} · ${esc(w.week)}</span><h1 style="font-size:clamp(1.9rem,5vw,3rem);margin-top:8px">${esc(w.title)}</h1><div class="tg">${esc(w.tagline)}</div>
      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn gold" data-a="openW" data-t="${t}" data-n="${w.n}">${done?'تابِع المحطة':'ابدأ المحطة'}</button>${t==='wf'?'':`<button class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" data-a="goWeek" data-n="${w.n}">أنشطة الصف لهذا الأسبوع</button>`}</div></div></div>
    <div class="side">
     <div class="card hello"><div class="mute small">${greet()}</div><h1>${n?'أهلًا '+esc(n.split(' ')[0]):'أهلًا بك أيها المربي'}</h1>
@@ -331,7 +364,7 @@ function vHome(){
      ${store.mode==='cloud'?'':`<div class="banner"><span>تقدّمك يُحفظ على هذا الجهاز. ادخل بحسابك ليُحفظ تقدّمك وملاحظاتك في كل أجهزتك.</span></div>`}
      ${p.role?'':`<button class="btn pri sm" style="margin-top:12px" data-a="profile">أكمِل ملفك الشخصي</button>`}</div>
     <div class="stats"><div class="card stat"><b>${done}/8</b><span>محطات ${esc(T.value)}</span></div><div class="card stat"><b>${actsDone()}</b><span>نشاطًا نفّذته</span></div><div class="card stat"><b>${lettersRead()}/4</b><span>رسائل قرأتها</span></div></div>
-    <div class="card box"><h3>اختر رحلتك</h3><div class="seg">${TRACKS.map(([k,v,s])=>`<button class="${k===t?'on':''}" data-a="track" data-t="${k}">${v} · ${s}</button>`).join('')}</div></div>
+    <div class="card box">${pickHTML()}</div>
    </div></section>
    <div class="sec-h"><h2>خريطة ${esc(G.tracks[t].value==='الوفاء'?'رحلة الوفاء':'رحلة الصدق')}</h2><span class="mute small">اضغط أي محطة لفتحها</span></div>
    <div class="card map">${pathHTML(t)}</div>
@@ -344,9 +377,10 @@ function pathHTML(t){const T=G.tracks[t];const nx=nextWeek(t).n;return `<div cla
 /* ===== زاد المربي ===== */
 function vGuide(){
   if(S.week)return vStation();
+  if(needPick())return vPick();
   const t=S.track,T=G.tracks[t];
-  return `<div class="sec-h"><div><h2>زاد المربي</h2><div class="mute">دليلك في دقيقة: خطوات بسيطة وأثر كبير، لكل أسبوع محطة.</div></div>
-   <div class="seg">${TRACKS.map(([k,v,s])=>`<button class="${k===t?'on':''}" data-a="track" data-t="${k}">${v} · ${s}</button>`).join('')}</div></div>
+  return `<div class="sec-h"><div><h2>زاد المربي</h2><div class="mute">دليلك في دقيقة: خطوات بسيطة وأثر كبير، لكل أسبوع محطة.</div></div></div>
+   <div class="card box" style="margin-bottom:14px">${pickHTML()}</div>
    <div class="card map" style="margin-bottom:18px">${pathHTML(t)}</div>
    <div class="grid">${T.weeks.map(w=>{const g=store.get(gid(t,w.n));const k=[g.played,g.talked,g.puzzle,(g.days||[]).some(Boolean),g.done].filter(Boolean).length;return `<button class="wcard" data-a="openW" data-t="${t}" data-n="${w.n}"><div class="ph"><img src="${w.img}" alt="" loading="lazy">${g.done?'<span class="stamp">✓ أتممتها</span>':''}</div><div class="in"><div class="chips"><span class="chip">${esc(w.week)}</span><span class="chip">${esc(w.domain)}</span></div><h3>${esc(w.title)}</h3><div class="mute small">${esc(w.tagline)}</div><div class="bar8" title="خطواتك في المحطة">${[0,1,2,3,4].map(i=>`<i class="${i<k?'on':''}"></i>`).join('')}</div></div></button>`}).join('')}</div>`;
 }
@@ -409,12 +443,14 @@ function puzzleHTML(w,g){
 const TITLES=()=>({sp:G.tracks.sp.weeks,su:G.tracks.su.weeks});
 async function loadActs(s){if(ACTS[s])return ACTS[s];try{const r=await fetch('data/acts-'+s+'.json');ACTS[s]=await r.json()}catch(e){ACTS[s]={}}return ACTS[s]}
 function vClasses(){
+  if(needPick())return vPick();
+  if(S.val==='wf'&&!S.act)return `<div class="sec-h"><div><h2>أنشطة الصف</h2></div></div><div class="card box" style="margin-bottom:14px">${pickHTML()}</div><div class="card box"><h3>أنشطة الوفاء قيد الإعداد</h3><p class="mute">أنشطة الطلاب الأسبوعية متوفرة حاليًا لقيمة الصدق. يمكنك تعليم الوفاء لطلاب ${esc(gName(S.grade))} من محطات «زاد المربي» ووضع «اعرض المحطة على الطلاب».</p><a class="btn pri" href="#guide">افتح محطات الوفاء</a></div>`;
   const s=S.stage,st=STAGES.find(x=>x[0]===s),wk=TITLES()[st[2]];
   if(!ACTS[s]){loadActs(s).then(()=>{if(S.view==='classes')render(true)});return `<div class="load">جارٍ تحميل أنشطة ${esc(st[1])}…</div>`}
   if(S.act)return vAct();
   const A=ACTS[s][String(S.aweek)]||{};const W=wk[S.aweek-1];
-  return `<div class="sec-h"><div><h2>أنشطة الصف</h2><div class="mute">أنشطة الطلاب الأسبوعية في رحلة الصدق، جاهزة للتنفيذ خطوة بخطوة.</div></div>
-   <div class="seg">${STAGES.map(x=>`<button class="${x[0]===s?'on':''}" data-a="stage" data-s="${x[0]}">${x[1]}</button>`).join('')}</div></div>
+  return `<div class="sec-h"><div><h2>أنشطة الصف</h2><div class="mute">أنشطة الطلاب الأسبوعية في رحلة الصدق لـ${esc(gName(S.grade))}، جاهزة للتنفيذ خطوة بخطوة. (أنشطة ${esc(st[1])})</div></div></div>
+   <div class="card box" style="margin-bottom:14px">${pickHTML()}</div>
    <div class="wk">${wk.map(w=>{const n=TORDER.filter(k=>store.get(aid(s,w.n,k)).done).length;return `<button class="${w.n===S.aweek?'on':''}" data-a="aweek" data-n="${w.n}"><b>${esc(w.week)}</b><span>${esc(w.title)}${n?' · ✓'+n:''}</span></button>`}).join('')}</div>
    <div class="card" style="display:grid;grid-template-columns:minmax(0,170px) 1fr;gap:16px;align-items:center;padding:12px;margin:8px 0 16px;overflow:hidden"><img src="${W.img}" alt="" style="width:100%;border-radius:14px;aspect-ratio:3/2;object-fit:cover"><div><span class="chip">${esc(W.domain)}</span><h3 style="font-size:1.4rem;color:var(--md);margin-top:4px">${esc(W.title)}</h3><div class="mute">${esc(W.tagline)}</div></div></div>
    <div class="grid">${TORDER.filter(k=>A[k]||(k!=='radio')).map(k=>{const a=A[k];const T=TYPES[k];const d=store.get(aid(s,S.aweek,k));
@@ -471,7 +507,7 @@ let SB=0;const GS={on:false,n:4,s:[0,0,0,0,0,0]};
 function groupsHTML(){if(!GS.on)return '';return `<div class="groups">${Array.from({length:GS.n},(_,i)=>`<div class="grp"><b>المجموعة ${i+1}</b><span class="sc">${GS.s[i]}</span><div><button data-a="gp" data-i="${i}" data-d="1" aria-label="زيادة">+</button><button data-a="gp" data-i="${i}" data-d="-1" aria-label="نقص">−</button></div></div>`).join('')}<div class="grp" style="justify-content:center;gap:6px"><button data-a="gn" data-d="1" aria-label="مجموعة أخرى">+ مجموعة</button><button data-a="gn" data-d="-1">− مجموعة</button><button data-a="g0">تصفير</button></div></div>`}
 function showHTML(){const a=ACTS[S.stage][String(S.aweek)][S.act];const st=stagesOf(a.steps);const cur=st[S.aStage];const sl=slidesOf(cur);if(SB>=sl.length)SB=sl.length-1;if(SB<0)SB=0;
   const total=st.reduce((n,x)=>n+slidesOf(x).length,0);const pos=st.slice(0,S.aStage).reduce((n,x)=>n+slidesOf(x).length,0)+SB+1;
-  return `<div class="show" role="dialog" aria-label="وضع العرض"><div class="top"><div><div style="color:#f8e2b4;font-weight:600">${esc(a.title)}</div><h2 style="font-size:clamp(1.4rem,3vw,2.2rem)">${esc(cur.h)}</h2></div><div style="display:flex;gap:8px;align-items:center">${mins(cur.h)?`<span class="timer"><span id="tml2">${fmt(TM.left)}</span><button data-a="tmr">${TM.run?'إيقاف':'ابدأ'}</button></span>`:''}<button class="btn" data-a="unshow">إغلاق ✕</button></div></div>
+  return `<div class="show" role="dialog" aria-label="وضع العرض"><div class="top"><div><div style="color:#b48331;font-weight:700">${esc(a.title)}</div><h2 style="font-size:clamp(1.4rem,3vw,2.2rem)">${esc(cur.h)}</h2></div><div style="display:flex;gap:8px;align-items:center">${mins(cur.h)?`<span class="timer"><span id="tml2">${fmt(TM.left)}</span><button data-a="tmr">${TM.run?'إيقاف':'ابدأ'}</button></span>`:''}<button class="btn" data-a="unshow">إغلاق ✕</button></div></div>
    <div class="body" id="sbody">${sl[SB].map(l=>lineHTML(l,true)).join('')}</div>${groupsHTML()}
    <div class="top"><button class="btn" data-a="sMv" data-d="-1" ${pos>1?'':'disabled'}>→ السابق</button><span style="display:flex;gap:10px;align-items:center"><button class="btn sm" data-a="gt">${GS.on?'إخفاء النقاط':'نقاط المجموعات'}</button>${pos} / ${total}</span><button class="btn" data-a="sMv" data-d="1" ${pos<total?'':'disabled'}>التالي ←</button></div></div>`}
 function sMove(d){const a=ACTS[S.stage][String(S.aweek)][S.act];const st=stagesOf(a.steps);const n=slidesOf(st[S.aStage]).length;
@@ -522,9 +558,9 @@ function clsHTML(){const w=curW(),g=store.get(gid(S.track,w.n)),k=CLS()[CL.i];le
   else if(k==='wahy')b=`<div class="c-mid"><div class="c-ico">${IC.book}</div><h1>استضيئوا بالوحي</h1>${w.wahy.map(x=>x.k==='ayah'?`<div class="c-ayah"><span class="br">﴿</span>${esc(x.text)}<span class="br">﴾</span><span class="c-ref">[${esc(x.ref)}]</span></div>`:`<div class="c-had">${esc(x.text)}<span class="c-ref">${esc(x.src)}</span></div>`).join('')}</div>`;
   else if(k==='pz'){const {hd,words}=pzWords(w);if(!PZ||PZ.key!==S.track+w.n){let o=words.map((x,i)=>i);let t=0;do{o=shuffle(o);t++}while(words.length>1&&o.every((v,i)=>v===i)&&t<9);PZ={key:S.track+w.n,order:o,got:0}}const done=PZ.got>=words.length;
     b=`<div class="c-mid"><h1>تحدّي الصف: رتّبوا كلمات ${hd?'الحديث':'الآية'}</h1><p class="c-lead">يتناوب الطلاب على اختيار الكلمة التالية</p><div class="c-built">${words.slice(0,PZ.got).map(x=>`<span class="${hd?'hd':''}">${esc(x)}</span>`).join(' ')||'…'}</div>
-    ${done?`<div class="c-row"><b style="font-size:1.6rem;color:#f8e2b4">أحسنتم! 🌟</b><button class="btn" data-a="cpzR">مرة أخرى</button></div>`:`<div class="c-tiles">${PZ.order.filter(i=>i>=PZ.got).map(i=>`<button class="ctile ${hd?'hd':''}" data-a="cpz" data-i="${i}">${esc(words[i])}</button>`).join('')}</div>`}</div>`}
-  else if(k==='live'){const d=g.days||[];b=`<div class="c-mid"><div class="c-ico">${IC.home}</div><h1>عيشوها</h1><p class="c-lead">${esc(w.live)}</p><h3 style="color:#f8e2b4">تحدي الصف هذا الأسبوع</h3><div class="c-days">${DAYS.map((x,i)=>`<button class="${d[i]?'on':''}" data-a="cDay" data-i="${i}"><span>${d[i]?'★':'☆'}</span>${x}</button>`).join('')}</div></div>`}
-  else if(k==='msg')b=`<div class="c-mid"><div class="c-ico">${IC.bulb}</div><h1>رسالتنا اليوم</h1><div class="c-msg">${esc(w.msg)}</div>${g.done?`<div class="sealbig" style="border-color:#f8e2b4;color:#f8e2b4">أتممنا<br>${esc(w.title)}</div>`:`<button class="btn gold" style="min-height:60px;font-size:1.2rem" data-a="cDone">أتممنا المحطة ✓</button>`}</div>`;
+    ${done?`<div class="c-row"><b style="font-size:1.6rem;color:#2f7d4f">أحسنتم! 🌟</b><button class="btn" data-a="cpzR">مرة أخرى</button></div>`:`<div class="c-tiles">${PZ.order.filter(i=>i>=PZ.got).map(i=>`<button class="ctile ${hd?'hd':''}" data-a="cpz" data-i="${i}">${esc(words[i])}</button>`).join('')}</div>`}</div>`}
+  else if(k==='live'){const d=g.days||[];b=`<div class="c-mid"><div class="c-ico">${IC.home}</div><h1>عيشوها</h1><p class="c-lead">${esc(w.live)}</p><h3 style="color:#b48331">تحدي الصف هذا الأسبوع</h3><div class="c-days">${DAYS.map((x,i)=>`<button class="${d[i]?'on':''}" data-a="cDay" data-i="${i}"><span>${d[i]?'★':'☆'}</span>${x}</button>`).join('')}</div></div>`}
+  else if(k==='msg')b=`<div class="c-mid"><div class="c-ico">${IC.bulb}</div><h1>رسالتنا اليوم</h1><div class="c-msg">${esc(w.msg)}</div>${g.done?`<div class="sealbig">أتممنا<br>${esc(w.title)}</div>`:`<button class="btn gold" style="min-height:60px;font-size:1.2rem" data-a="cDone">أتممنا المحطة ✓</button>`}</div>`;
   return `<div class="show cls" role="dialog" aria-label="وضع الصف"><div class="top"><div class="c-dots">${CLS().map((x,i)=>`<button class="${i===CL.i?'on':''}" data-a="cGo" data-i="${i}">${CLN_[x]}</button>`).join('')}</div><button class="btn" data-a="unshow">إغلاق ✕</button></div>
    <div class="body">${b}</div>
    <div class="top"><button class="btn" data-a="cMv" data-d="-1" ${CL.i?'':'disabled'}>→ السابق</button><span>${esc(w.title)} · ${CL.i+1} / ${CLS().length}</span><button class="btn" data-a="cMv" data-d="1" ${CL.i<CLS().length-1?'':'disabled'}>التالي ←</button></div></div>`}
@@ -532,15 +568,15 @@ let qrLib=null;
 function clsAfter(){const el=$('#qr');if(!el)return;const u=curW().url;if(!/^https:\/\//.test(u)){el.remove();return}
   const draw=()=>{try{const q=qrcode(0,'M');q.addData(u);q.make();el.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){el.remove()}};
   if(window.qrcode)return draw();if(!qrLib){qrLib=new Promise((r,j)=>{const sc=document.createElement('script');sc.src='qrcode.js';sc.onload=r;sc.onerror=j;document.head.appendChild(sc)})}qrLib.then(draw).catch(()=>el.remove())}
-function confetti(){const c=['#f8e2b4','#b48331','#ffffff','#e7a3b4'];const box=document.createElement('div');box.className='conf';for(let i=0;i<70;i++){const s=document.createElement('i');s.style.cssText=`left:${Math.random()*100}%;background:${c[i%4]};animation-delay:${Math.random()*.6}s;animation-duration:${1.8+Math.random()*1.6}s;transform:rotate(${Math.random()*360}deg)`;box.appendChild(s)}layer.appendChild(box);setTimeout(()=>box.remove(),3800)}
+function confetti(){const c=['#86163a','#b48331','#e7a3b4','#2f7d4f'];const box=document.createElement('div');box.className='conf';for(let i=0;i<70;i++){const s=document.createElement('i');s.style.cssText=`left:${Math.random()*100}%;background:${c[i%4]};animation-delay:${Math.random()*.6}s;animation-duration:${1.8+Math.random()*1.6}s;transform:rotate(${Math.random()*360}deg)`;box.appendChild(s)}layer.appendChild(box);setTimeout(()=>box.remove(),3800)}
 function profileModal(){const p=store.get('profile');layer.innerHTML=`<div class="modal" data-a="mclose"><form class="card" id="pf"><h2 style="color:var(--md)">ملفي الشخصي</h2><p class="mute small" style="margin:0">يساعدنا ملفك في اقتراح رحلتك المناسبة. ${store.mode==='cloud'?'يُحفظ في حسابك ولا يراه غيرك.':'يُحفظ على هذا الجهاز.'}</p>
    <label class="f">الاسم الذي نناديك به<input id="pn" value="${esc(p.nick||store.name||'')}" autocomplete="name"></label>
    <label class="f">صفتك<select id="pr">${['',...ROLES].map(r=>`<option ${r===p.role?'selected':''} value="${esc(r)}">${r||'اختر…'}</option>`).join('')}</select></label>
-   <label class="f">الرحلة التي تعمل عليها<select id="pt">${TRACKS.map(([k,v,s])=>`<option value="${k}" ${k===(p.track||S.track)?'selected':''}>${v} · ${s}</option>`).join('')}</select></label>
-   <label class="f">المرحلة الدراسية لأنشطة الصف<select id="ps">${STAGES.map(x=>`<option value="${x[0]}" ${x[0]===(p.stage||S.stage)?'selected':''}>${x[1]}</option>`).join('')}</select></label>
+   <label class="f">القيمة التي تعلّمها<select id="pt">${VALS.map(([k,v])=>`<option value="${k}" ${k===S.val?'selected':''}>${v}</option>`).join('')}</select></label>
+   <label class="f">الصف<select id="ps">${GRADES.map((n,i)=>`<option value="${i+1}" ${i+1===S.grade?'selected':''}>الصف ${n}</option>`).join('')}</select></label>
    <label class="f">المدرسة أو الجهة (اختياري)<input id="psc" value="${esc(p.school||'')}" autocomplete="organization"></label>
    <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" data-a="mclose">إلغاء</button><button class="btn pri">حفظ</button></div></form></div>`;
-  $('#pf').onsubmit=e=>{e.preventDefault();const o={nick:$('#pn').value.trim(),role:$('#pr').value,track:$('#pt').value,stage:$('#ps').value,school:$('#psc').value.trim()};store.put('profile',o);S.track=o.track;S.stage=o.stage;layer.innerHTML='';paintWho();render(true);toast('حُفظ ملفك الشخصي')}}
+  $('#pf').onsubmit=e=>{e.preventDefault();const o={nick:$('#pn').value.trim(),role:$('#pr').value,val:$('#pt').value,grade:+$('#ps').value,school:$('#psc').value.trim()};if(!gOK(o.val,o.grade)){toast('رحلة الوفاء متاحة حاليًا للصفوف من الأول إلى السادس');return}store.put('profile',o);S.val=o.val;S.grade=o.grade;applySel();layer.innerHTML='';paintWho();render(true);toast('حُفظ ملفك الشخصي')}}
 
 /* ===== الأحداث ===== */
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('نُسخ ✓')}catch(e){toast('تعذّر النسخ')}}
@@ -550,6 +586,9 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
   switch(a){
   case 'go':go(el.dataset.v);break;
   case 'goWeek':S.aweek=+el.dataset.n;S.act=null;go('classes');break;
+  case 'val':S.val=el.dataset.v;if(S.grade&&!gOK(S.val,S.grade))S.grade=null;S.week=null;S.act=null;applySel();store.put('profile',{val:S.val,grade:S.grade});render(true);break;
+  case 'pko':PKO=true;render(true);break;
+  case 'grade':PKO=false;S.grade=+el.dataset.g;S.week=null;S.act=null;applySel();store.put('profile',{val:S.val,grade:S.grade});render(true);toast(`${VALS.find(x=>x[0]===S.val)[1]} · ${gName(S.grade)}`);break;
   case 'track':S.track=el.dataset.t;S.week=null;{const p=store.get('profile');if(p.track!==S.track&&S.view==='home')store.put('profile',{track:S.track})}render(true);break;
   case 'openW':S.track=el.dataset.t;S.week=+el.dataset.n;S.step=0;PZ=null;go('guide');break;
   case 'closeW':S.week=null;render();break;
@@ -608,7 +647,7 @@ addEventListener('hashchange',route);
 function start(saved){
   if(saved&&saved.view)Object.assign(S,saved);
   store.loadLocal();paintWho();
-  const p=store.get('profile');if(p.track)S.track=p.track;if(p.stage)S.stage=p.stage;
+  const p=store.get('profile');selFromProfile(p);
   fetch('data/guides.json').then(r=>r.json()).then(d=>{G=d;route();store.connect()}).catch(()=>{app.innerHTML='<div class="load">تعذّر تحميل الحقيبة. أعد تحميل الصفحة.</div>'});
 }
 window.claude?.hot?.snapshot?.(()=>({...S,act:S.act}));
