@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حقيبة القيم للمربين</title>
-<meta name="claude:search" content="منصة تفاعلية للمربين والمعلمين لتنفيذ حقيبة القيم: رحلة الصدق ورحلة الوفاء في ثماني محطات أسبوعية. يدخل المربي بحسابه ويتابع خطوات زاد المربي (العبوا، تحاوروا، استضيئوا بالوحي، عيشوها)، ويرتب كلمات الآيات، وينفذ أنشطة الصف خطوة بخطوة مع مؤقت ووضع عرض، ويقرأ رسائل المربي ويحفظ ملاحظاته وتقدّمه. ألوان عنابية ورملية ورسوم الحقيبة.">
+<meta name="claude:search" content="منصة تفاعلية للمربين والمعلمين لتنفيذ حقيبة القيم: رحلة الصدق ورحلة الوفاء في ثماني محطات أسبوعية. يدخل المربي بحسابه ويتابع خطوات زاد المربي (العبوا، تحاوروا، استضيئوا بالوحي، عيشوها)، ويرتب كلمات الآيات، وينفذ أنشطة الصف خطوة بخطوة مع مؤقت ووضع عرض، ويقرأ رسائل المربي ويحفظ ملاحظاته وتقدّمه. ووضع صف يعرض المحطات والأنشطة على شاشة الطلاب بخط كبير مع ألعاب واختيار طالب عشوائي ونقاط للمجموعات. ألوان عنابية ورملية ورسوم الحقيبة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -128,7 +128,7 @@ main{padding-bottom:80px}
 .msg::before,.msg::after{content:"";position:absolute;width:120px;height:180px;border:2px solid rgba(255,255,255,.18);border-radius:60px 60px 0 0;bottom:-40px}
 .msg::before{inset-inline-start:-30px}.msg::after{inset-inline-end:-30px}
 .msg small{display:block;color:#f6dca6;font-size:.9rem;margin-bottom:6px}
-.sealbig{width:120px;height:120px;border-radius:50%;border:4px double var(--gold);color:var(--gold);display:grid;place-items:center;text-align:center;font-family:"El Messiri";font-weight:700;margin:auto;transform:rotate(-10deg);animation:stamp .5s cubic-bezier(.2,1.6,.4,1)}
+.sealbig{width:150px;height:150px;padding:12px;font-size:.95rem;line-height:1.5;border-radius:50%;border:4px double var(--gold);color:var(--gold);display:grid;place-items:center;text-align:center;font-family:"El Messiri";font-weight:700;margin:auto;transform:rotate(-10deg);animation:stamp .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes stamp{from{transform:scale(2.2) rotate(-30deg);opacity:0}}
 .game{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:18px;border-radius:20px;background:var(--sand2);border:1px solid var(--line)}
 .game .pad{width:120px;aspect-ratio:4/3;border-radius:14px;background:var(--m2);display:grid;place-items:center;color:#fff;flex:none;box-shadow:inset 0 0 0 6px rgba(255,255,255,.15)}
@@ -169,6 +169,39 @@ details.more{border-top:1px solid var(--line);padding-top:8px}details.more summa
 .show .body .vq{font-family:"Amiri Quran",serif;color:#f8e2b4;text-align:center;font-size:1.25em}
 .show .body .q{color:#f8e2b4}
 .show .btn{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+/* وضع الصف */
+.show .timer{background:rgba(255,255,255,.12);color:#fff}.show .body p{margin:0 0 10px}
+.show .btn.gold{background:#c99a45;border-color:#c99a45;color:#2b0610}
+.show .scn{color:#f8e2b4;font-size:1.3em;margin:4px 0 10px}.scn{color:var(--md);font-size:1.15rem;margin:14px 0 6px}
+.ans{background:color-mix(in srgb,var(--ok) 10%,var(--card));border-radius:10px;padding:2px 12px;color:var(--ok);font-weight:600}.ans::before{content:"الإجابة: ";font-size:.8rem}
+.show .answ .btn{font-size:1rem}.show .answ span{color:#bff0cf;font-weight:700}.show .blankln{opacity:.45;letter-spacing:4px}
+.groups{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.15)}
+.grp{background:rgba(255,255,255,.08);border-radius:16px;padding:8px 14px;display:flex;align-items:center;gap:10px}
+.grp .sc{font-family:"El Messiri";font-size:2rem;color:#f8e2b4;min-width:40px;text-align:center}.grp button{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;min-width:40px;min-height:40px;font-size:1.1rem;margin:0 2px}
+.pop{animation:pop .4s}@keyframes pop{50%{transform:scale(1.5)}}
+.cls .body{display:flex;align-items:center;justify-content:center}
+.c-dots{display:flex;gap:4px;flex-wrap:wrap}.c-dots button{border:0;background:rgba(255,255,255,.1);color:#f3dfe5;border-radius:999px;padding:6px 12px;font-size:.85rem;min-height:38px}.c-dots button.on{background:#f8e2b4;color:#3d0718;font-weight:700}
+.c-cover{position:relative;width:min(100%,1100px);aspect-ratio:3/2;max-height:72vh;border-radius:26px;overflow:hidden}.c-cover img{width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+.c-cap{position:absolute;inset-inline:0;bottom:0;padding:120px 36px 30px;background:linear-gradient(180deg,transparent,rgba(48,6,20,.92))}.c-cap h1{font-size:clamp(2.4rem,7vw,5rem);color:#fff}.c-cap p{color:#f8e2b4;font-size:clamp(1.2rem,2.6vw,2rem);margin:0;font-weight:600}
+.c-mid{width:min(100%,1000px);display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;animation:in .4s}
+.c-mid h1{font-size:clamp(2rem,5vw,3.4rem);color:#f8e2b4}.c-ico{width:84px;height:84px;border-radius:24px;background:rgba(255,255,255,.12);display:grid;place-items:center}.c-ico svg{width:46px;height:46px}
+.c-lead{font-size:clamp(1.2rem,2.6vw,1.9rem);line-height:1.8;margin:0}
+.c-row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.qr{background:#fff;padding:10px;border-radius:16px;line-height:0}.qr svg{width:190px;height:190px;display:block}
+.c-q{font-size:clamp(1.6rem,3.6vw,2.7rem);font-weight:700;line-height:1.7;background:rgba(255,255,255,.08);border-radius:28px;padding:26px 30px}
+.c-pick{background:rgba(255,255,255,.06);border-radius:20px;padding:10px 16px}.c-pick input{background:#fff;color:#3d0718;padding:6px 8px}
+.pickn{font-family:"El Messiri";font-size:3rem;color:#f8e2b4;min-width:90px;height:90px;border-radius:50%;border:3px solid #f8e2b4;display:grid;place-items:center}
+.c-ayah{font-family:"Amiri Quran",serif;font-size:clamp(2rem,5vw,3.6rem);line-height:2.1;color:#fff}.c-ayah .br{color:#f8e2b4}
+.c-ref{display:block;font-family:"IBM Plex Sans Arabic";font-size:1rem;color:#f3c6d1}
+.c-had{font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:2;font-weight:600}
+.c-built{min-height:90px;width:100%;border:2px dashed rgba(255,255,255,.35);border-radius:22px;padding:14px;font-family:"Amiri Quran",serif;font-size:clamp(1.8rem,4vw,2.8rem);color:#f8e2b4;line-height:1.9}.c-built .hd{font-family:"IBM Plex Sans Arabic";font-weight:700}
+.c-tiles{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.ctile{font-family:"Amiri Quran",serif;font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.7;background:#fff;color:#5e0f28;border:0;border-radius:18px;padding:6px 22px;min-height:70px;box-shadow:0 6px 0 rgba(0,0,0,.25)}.ctile.hd{font-family:"IBM Plex Sans Arabic";font-weight:700;font-size:clamp(1.2rem,2.6vw,1.7rem)}
+.ctile.bad{animation:shake .35s;background:#f7d6cf}
+.c-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;width:100%}.c-days button{border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;border-radius:18px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;font-size:clamp(.8rem,1.6vw,1.1rem);font-weight:600}.c-days button span{font-size:2rem;color:#f8e2b4}.c-days button.on{background:rgba(248,226,180,.2);border-color:#f8e2b4}
+.c-msg{font-size:clamp(1.6rem,3.8vw,2.8rem);font-weight:700;line-height:1.8;background:rgba(255,255,255,.08);border-radius:30px;padding:30px}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden}.conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}@keyframes fall{to{top:110%;transform:rotate(720deg) translateX(60px)}}
+@media(max-width:600px){.c-days{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* الرسائل */
 .env{position:relative;padding:22px 20px 18px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);text-align:start;overflow:hidden;min-height:170px;display:flex;flex-direction:column;gap:6px}
 .env::before{content:"";position:absolute;inset-inline:0;top:0;height:58px;background:var(--m2);clip-path:polygon(0 0,100% 0,50% 100%)}
@@ -325,6 +358,7 @@ function vStation(){
   <div class="station"><div class="left">
     <div class="scene card"><img src="${w.img}" alt="">${sparks(3)}<div class="cap" style="padding-top:60px"><span class="chip">${esc(w.week)} · ${esc(w.domain)}</span><h2 style="font-size:1.7rem;margin-top:6px">${esc(w.title)}</h2><div class="tg">${esc(w.tagline)}</div></div></div>
     <div class="card plant"><h4>ماذا نغرس؟</h4><div>${esc(w.plant)}</div><div class="orig" style="margin-top:8px">من زاد المربي · ${esc(T.value)} · ${esc(T.stage)}</div></div>
+    <button class="btn pri" style="min-height:56px;font-size:1.05rem" data-a="cls">اعرض المحطة على الطلاب ⛶</button>
     <div class="card box" style="display:flex;gap:8px;justify-content:space-between;align-items:center"><button class="btn sm" data-a="prevW" ${w.n===1?'disabled':''}>→ السابقة</button><span class="small mute">${w.n} من 8</span><button class="btn sm" data-a="nextW" ${w.n===8?'disabled':''}>التالية ←</button></div>
   </div>
   <div style="display:flex;flex-direction:column;gap:12px">
@@ -388,11 +422,16 @@ function vClasses(){
      return `<button class="acard" data-a="openA" data-k="${k}"><div class="ty"><span class="ic" style="background:${T[1]}">${T[2]}</span><div><b>${T[0]}</b><div class="small mute">${esc(a.time||'')}</div></div>${d.done?'<span class="chip" style="margin-inline-start:auto">✓ نُفّذ</span>':''}</div><h3>${esc(a.title||'')}</h3><p>${esc(a.summary||'')}</p></button>`}).join('')}</div>`;
 }
 const STRX=/^(أولًا|أولاً|اولاً|أوًلا|ثانيًا|ثانياً|ثالثًا|ثالثاً|رابعًا|رابعاً|خامسًا|خامساً|سادسًا|سادساً|سابعًا|سابعاً|ثامنًا|ثامناً|المرحلة|الفقرة|النشاط|الخطوة|المقدمة|الخاتمة|التهيئة|الختام|التمهيد|الإغلاق|التقييم)/;
-function stagesOf(txt){const L=String(txt||'').split('\n').map(x=>x.trim()).filter(Boolean);const out=[];let cur=null;
-  for(const l of L){if(STRX.test(l)&&l.length<140){cur={h:l,lines:[]};out.push(cur)}else{if(!cur){cur={h:'البداية',lines:[]};out.push(cur)}cur.lines.push(l)}}
-  return out.length?out:[{h:'خطوات النشاط',lines:L}]}
+function stagesOf(txt){const R=String(txt||'').split('\n').filter(x=>x.trim());const out=[];let cur=null,prev='';
+  for(const raw of R){const t=raw.trim();const blank=/^[⬜☐\s.…_]+$/.test(t)||/^⬜/.test(t);
+    const ans=!blank&&/^\s/.test(raw)&&/[؟?]$/.test(prev)&&t.length<90;
+    const L={t,ans,blank};
+    if(STRX.test(t)&&t.length<140){cur={h:t,lines:[]};out.push(cur)}else{if(!cur){cur={h:'البداية',lines:[]};out.push(cur)}cur.lines.push(L)}prev=t}
+  return out.length?out:[{h:'خطوات النشاط',lines:[]}]}
+const SCN=/^(ال)?(موقف|بطاقة|البطاقة|الموقف|المشهد|القصة|السؤال)\s*(\d+|[٠-٩]+|الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر)\b.{0,20}$/;
+function slidesOf(st){const out=[];let cur=[];for(const l of st.lines){if(SCN.test(l.t)&&cur.length){out.push(cur);cur=[]}cur.push(l)}if(cur.length)out.push(cur);return out.length?out:[[]]}
 function mins(h){const m=String(h).match(/(\d+)\s*(?:-|–)?\s*(?:\d+\s*)?(دقائق|دقيقة|د\b)/);return m?+m[1]:0}
-function lineHTML(l){if(/[﴿﴾]/.test(l))return `<p class="vq">${esc(l)}</p>`;if(/^\[.*\]$/.test(l))return `<p class="ln mute small" style="text-align:center">${esc(l)}</p>`;if(/^[«"“].*[»"”]$/.test(l))return `<p class="say">${esc(l)}</p>`;if(/[؟?]$/.test(l)&&l.length<90)return `<p class="ln q">${esc(l)}</p>`;if(/^[•●▪\-–]/.test(l))return `<p class="ln">• ${esc(l.replace(/^[•●▪\-–]\s*/,''))}</p>`;return `<p class="ln">${esc(l)}</p>`}
+function lineHTML(o,show){const l=o.t;if(o.blank)return show?`<p class="blankln">…………………………</p>`:`<p class="ln mute">${esc(l)}</p>`;if(o.ans)return show?`<p class="answ"><button class="btn sm" data-a="reveal">اكشف الإجابة</button><span hidden>${esc(l)}</span></p>`:`<p class="ln ans">${esc(l)}</p>`;if(SCN.test(l))return `<h3 class="scn">${esc(l)}</h3>`;if(/[﴿﴾]/.test(l))return `<p class="vq">${esc(l)}</p>`;if(/^\[.*\]$/.test(l))return `<p class="ln mute small" style="text-align:center">${esc(l)}</p>`;if(/^[«"“].*[»"”]$/.test(l))return `<p class="say">${esc(l)}</p>`;if(/[؟?]$/.test(l)&&l.length<90)return `<p class="ln q">${esc(l)}</p>`;if(/^[•●▪\-–]/.test(l))return `<p class="ln">• ${esc(l.replace(/^[•●▪\-–]\s*/,''))}</p>`;return `<p class="ln">${esc(l)}</p>`}
 function listOf(t){return String(t||'').split('\n').map(x=>x.replace(/^[•●▪\-–\d.)]+\s*/,'').trim()).filter(Boolean)}
 function vAct(){
   const s=S.stage,k=S.act,a=ACTS[s][String(S.aweek)][k],T=TYPES[k],id=aid(s,S.aweek,k),d=store.get(id);
@@ -408,7 +447,7 @@ function vAct(){
     <details class="more"><summary>الأهداف والمعايير والاستراتيجيات</summary>${a.goals?`<h4 class="disp" style="color:var(--md)">الأهداف</h4><div class="pre">${esc(a.goals)}</div>`:''}${a.std?`<h4 class="disp" style="color:var(--md);margin-top:8px">المعايير</h4><div class="pre">${esc(a.std)}</div>`:''}${a.strat?`<div class="chips" style="margin-top:8px">${listOf(a.strat).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`:''}</details>
    </div>
    <div class="card stage ${ANIM?'anim':''}" id="stg"><div class="stbar"><span class="chip">مرحلة ${S.aStage+1} من ${st.length}</span>${mins(cur.h)?timerHTML(mins(cur.h)):''}<span style="flex:1"></span><button class="btn sm" data-a="show">وضع العرض ⛶</button></div>
-    <h2 style="color:var(--md);font-size:1.35rem;margin-bottom:10px">${esc(cur.h)}</h2>${cur.lines.map(lineHTML).join('')}
+    <h2 style="color:var(--md);font-size:1.35rem;margin-bottom:10px">${esc(cur.h)}</h2>${cur.lines.map(l=>lineHTML(l)).join('')}
     <div class="prog" style="margin-top:14px"><i style="width:${(S.aStage+1)/st.length*100}%"></i></div>
     <div class="nav2"><button class="btn" data-a="aSt" data-i="${S.aStage-1}" ${S.aStage?'':'hidden'}>→ المرحلة السابقة</button>${S.aStage<st.length-1?`<button class="btn pri" data-a="aSt" data-i="${S.aStage+1}">المرحلة التالية ←</button>`:`<button class="btn ${d.done?'done':'pri'}" data-a="aDone">${d.done?'✓ نُفّذ مع الصف':'نفّذته مع صفّي ✓'}</button>`}</div>
    </div>
@@ -428,10 +467,15 @@ let TM={left:0,run:false,h:null,iv:null};
 function timerHTML(m){if(TM.h!==S.act+S.aStage){clearInterval(TM.iv);TM={left:m*60,run:false,h:S.act+S.aStage,iv:null,tot:m*60}}return `<span class="timer ${TM.left<=0?'end':''}" id="tmr"><span id="tml">${fmt(TM.left)}</span><button data-a="tmr">${TM.run?'إيقاف':'ابدأ'}</button><button data-a="tmrR" aria-label="إعادة">↺</button></span>`}
 function fmt(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function tick(){TM.left--;document.querySelectorAll('#tml,#tml2').forEach(e=>e.textContent=fmt(TM.left));if(TM.left<=0){clearInterval(TM.iv);TM.run=false;document.querySelectorAll('.timer').forEach(e=>e.classList.add('end'));toast('انتهى وقت هذه المرحلة')}}
-function showHTML(){const a=ACTS[S.stage][String(S.aweek)][S.act];const st=stagesOf(a.steps);const cur=st[S.aStage];
+let SB=0;const GS={on:false,n:4,s:[0,0,0,0,0,0]};
+function groupsHTML(){if(!GS.on)return '';return `<div class="groups">${Array.from({length:GS.n},(_,i)=>`<div class="grp"><b>المجموعة ${i+1}</b><span class="sc">${GS.s[i]}</span><div><button data-a="gp" data-i="${i}" data-d="1" aria-label="زيادة">+</button><button data-a="gp" data-i="${i}" data-d="-1" aria-label="نقص">−</button></div></div>`).join('')}<div class="grp" style="justify-content:center;gap:6px"><button data-a="gn" data-d="1" aria-label="مجموعة أخرى">+ مجموعة</button><button data-a="gn" data-d="-1">− مجموعة</button><button data-a="g0">تصفير</button></div></div>`}
+function showHTML(){const a=ACTS[S.stage][String(S.aweek)][S.act];const st=stagesOf(a.steps);const cur=st[S.aStage];const sl=slidesOf(cur);if(SB>=sl.length)SB=sl.length-1;if(SB<0)SB=0;
+  const total=st.reduce((n,x)=>n+slidesOf(x).length,0);const pos=st.slice(0,S.aStage).reduce((n,x)=>n+slidesOf(x).length,0)+SB+1;
   return `<div class="show" role="dialog" aria-label="وضع العرض"><div class="top"><div><div style="color:#f8e2b4;font-weight:600">${esc(a.title)}</div><h2 style="font-size:clamp(1.4rem,3vw,2.2rem)">${esc(cur.h)}</h2></div><div style="display:flex;gap:8px;align-items:center">${mins(cur.h)?`<span class="timer"><span id="tml2">${fmt(TM.left)}</span><button data-a="tmr">${TM.run?'إيقاف':'ابدأ'}</button></span>`:''}<button class="btn" data-a="unshow">إغلاق ✕</button></div></div>
-   <div class="body">${cur.lines.map(lineHTML).join('')}</div>
-   <div class="top"><button class="btn" data-a="sSt" data-i="${S.aStage-1}" ${S.aStage?'':'disabled'}>→ السابق</button><span>${S.aStage+1} / ${st.length}</span><button class="btn" data-a="sSt" data-i="${S.aStage+1}" ${S.aStage<st.length-1?'':'disabled'}>التالي ←</button></div></div>`}
+   <div class="body" id="sbody">${sl[SB].map(l=>lineHTML(l,true)).join('')}</div>${groupsHTML()}
+   <div class="top"><button class="btn" data-a="sMv" data-d="-1" ${pos>1?'':'disabled'}>→ السابق</button><span style="display:flex;gap:10px;align-items:center"><button class="btn sm" data-a="gt">${GS.on?'إخفاء النقاط':'نقاط المجموعات'}</button>${pos} / ${total}</span><button class="btn" data-a="sMv" data-d="1" ${pos<total?'':'disabled'}>التالي ←</button></div></div>`}
+function sMove(d){const a=ACTS[S.stage][String(S.aweek)][S.act];const st=stagesOf(a.steps);const n=slidesOf(st[S.aStage]).length;
+  if(d>0){if(SB<n-1)SB++;else if(S.aStage<st.length-1){S.aStage++;SB=0}else return}else{if(SB>0)SB--;else if(S.aStage>0){S.aStage--;SB=slidesOf(st[S.aStage]).length-1}else return}layer.innerHTML=showHTML()}
 
 /* ===== الرسائل ===== */
 function vLetters(){
@@ -465,6 +509,30 @@ function vMe(){const p=store.get('profile');const n=dispName();
    <div class="card"><div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)"><h3 style="margin:0">ملاحظاتي (${notes.length})</h3>${notes.length?`<button class="btn sm" data-a="copyNotes">نسخ كل الملاحظات</button>`:''}</div>
     ${notes.length?notes.map(x=>`<div class="note"><b>${esc(x[1])}</b><div class="small mute">${x[0]?new Date(x[0]).toLocaleDateString('ar'):''}</div><div class="pre">${esc(x[2])}</div></div>`).join(''):`<div class="box mute">لا ملاحظات بعد. ستجد هنا ما تدوّنه في الحوارات والأنشطة والرسائل.</div>`}</div>
   </div>`}
+/* ===== وضع الصف: عرض المحطة على الطلاب ===== */
+let CL={i:0,q:0,pick:null},CLN=25;
+const CLS=()=>['cover','play','talk','wahy','pz','live','msg'];
+const CLN_={cover:'المحطة',play:'العبوا',talk:'تحاوروا',wahy:'استضيئوا بالوحي',pz:'تحدّي الترتيب',live:'عيشوها',msg:'رسالتنا اليوم'};
+function clsHTML(){const w=curW(),g=store.get(gid(S.track,w.n)),k=CLS()[CL.i];let b='';
+  if(k==='cover')b=`<div class="c-cover"><img src="${w.img}" alt="">${sparks(6)}<div class="c-cap"><span class="chip">${esc(w.week)} · ${esc(w.domain)}</span><h1>${esc(w.title)}</h1><p>${esc(w.tagline)}</p></div></div>`;
+  else if(k==='play')b=`<div class="c-mid"><div class="c-ico">${IC.play}</div><h1>العبوا</h1><p class="c-lead">${esc(w.play)}</p><div class="c-row">${/^https:\/\//.test(w.url)?`<a class="btn gold" style="min-height:60px;font-size:1.2rem" href="${esc(w.url)}" target="_blank" rel="noopener">ابدؤوا لعبة «${esc(w.game)}» ↗</a>`:''}<div id="qr" class="qr" aria-label="رمز اللعبة"></div></div></div>`;
+  else if(k==='talk'){const q=w.talk[CL.q];b=`<div class="c-mid"><div class="c-ico">${IC.talk}</div><h1>تحاوروا</h1><div class="c-q">${esc(q)}</div>
+    ${w.talk.length>1?`<div class="c-row"><button class="btn" data-a="cQ" data-d="-1" ${CL.q?'':'disabled'}>→ السؤال السابق</button><span>${CL.q+1} / ${w.talk.length}</span><button class="btn" data-a="cQ" data-d="1" ${CL.q<w.talk.length-1?'':'disabled'}>السؤال التالي ←</button></div>`:''}
+    <div class="c-row c-pick"><span>من يجيب؟</span><div id="pick" class="pickn">${CL.pick||'؟'}</div><label class="small">عدد الطلاب <input id="cn" type="number" min="2" max="60" value="${CLN}" style="width:80px"></label><button class="btn gold" data-a="cPick">اختر طالبًا</button></div></div>`}
+  else if(k==='wahy')b=`<div class="c-mid"><div class="c-ico">${IC.book}</div><h1>استضيئوا بالوحي</h1>${w.wahy.map(x=>x.k==='ayah'?`<div class="c-ayah"><span class="br">﴿</span>${esc(x.text)}<span class="br">﴾</span><span class="c-ref">[${esc(x.ref)}]</span></div>`:`<div class="c-had">${esc(x.text)}<span class="c-ref">${esc(x.src)}</span></div>`).join('')}</div>`;
+  else if(k==='pz'){const {hd,words}=pzWords(w);if(!PZ||PZ.key!==S.track+w.n){let o=words.map((x,i)=>i);let t=0;do{o=shuffle(o);t++}while(words.length>1&&o.every((v,i)=>v===i)&&t<9);PZ={key:S.track+w.n,order:o,got:0}}const done=PZ.got>=words.length;
+    b=`<div class="c-mid"><h1>تحدّي الصف: رتّبوا كلمات ${hd?'الحديث':'الآية'}</h1><p class="c-lead">يتناوب الطلاب على اختيار الكلمة التالية</p><div class="c-built">${words.slice(0,PZ.got).map(x=>`<span class="${hd?'hd':''}">${esc(x)}</span>`).join(' ')||'…'}</div>
+    ${done?`<div class="c-row"><b style="font-size:1.6rem;color:#f8e2b4">أحسنتم! 🌟</b><button class="btn" data-a="cpzR">مرة أخرى</button></div>`:`<div class="c-tiles">${PZ.order.filter(i=>i>=PZ.got).map(i=>`<button class="ctile ${hd?'hd':''}" data-a="cpz" data-i="${i}">${esc(words[i])}</button>`).join('')}</div>`}</div>`}
+  else if(k==='live'){const d=g.days||[];b=`<div class="c-mid"><div class="c-ico">${IC.home}</div><h1>عيشوها</h1><p class="c-lead">${esc(w.live)}</p><h3 style="color:#f8e2b4">تحدي الصف هذا الأسبوع</h3><div class="c-days">${DAYS.map((x,i)=>`<button class="${d[i]?'on':''}" data-a="cDay" data-i="${i}"><span>${d[i]?'★':'☆'}</span>${x}</button>`).join('')}</div></div>`}
+  else if(k==='msg')b=`<div class="c-mid"><div class="c-ico">${IC.bulb}</div><h1>رسالتنا اليوم</h1><div class="c-msg">${esc(w.msg)}</div>${g.done?`<div class="sealbig" style="border-color:#f8e2b4;color:#f8e2b4">أتممنا<br>${esc(w.title)}</div>`:`<button class="btn gold" style="min-height:60px;font-size:1.2rem" data-a="cDone">أتممنا المحطة ✓</button>`}</div>`;
+  return `<div class="show cls" role="dialog" aria-label="وضع الصف"><div class="top"><div class="c-dots">${CLS().map((x,i)=>`<button class="${i===CL.i?'on':''}" data-a="cGo" data-i="${i}">${CLN_[x]}</button>`).join('')}</div><button class="btn" data-a="unshow">إغلاق ✕</button></div>
+   <div class="body">${b}</div>
+   <div class="top"><button class="btn" data-a="cMv" data-d="-1" ${CL.i?'':'disabled'}>→ السابق</button><span>${esc(w.title)} · ${CL.i+1} / ${CLS().length}</span><button class="btn" data-a="cMv" data-d="1" ${CL.i<CLS().length-1?'':'disabled'}>التالي ←</button></div></div>`}
+let qrLib=null;
+function clsAfter(){const el=$('#qr');if(!el)return;const u=curW().url;if(!/^https:\/\//.test(u)){el.remove();return}
+  const draw=()=>{try{const q=qrcode(0,'M');q.addData(u);q.make();el.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){el.remove()}};
+  if(window.qrcode)return draw();if(!qrLib){qrLib=new Promise((r,j)=>{const sc=document.createElement('script');sc.src='qrcode.js';sc.onload=r;sc.onerror=j;document.head.appendChild(sc)})}qrLib.then(draw).catch(()=>el.remove())}
+function confetti(){const c=['#f8e2b4','#b48331','#ffffff','#e7a3b4'];const box=document.createElement('div');box.className='conf';for(let i=0;i<70;i++){const s=document.createElement('i');s.style.cssText=`left:${Math.random()*100}%;background:${c[i%4]};animation-delay:${Math.random()*.6}s;animation-duration:${1.8+Math.random()*1.6}s;transform:rotate(${Math.random()*360}deg)`;box.appendChild(s)}layer.appendChild(box);setTimeout(()=>box.remove(),3800)}
 function profileModal(){const p=store.get('profile');layer.innerHTML=`<div class="modal" data-a="mclose"><form class="card" id="pf"><h2 style="color:var(--md)">ملفي الشخصي</h2><p class="mute small" style="margin:0">يساعدنا ملفك في اقتراح رحلتك المناسبة. ${store.mode==='cloud'?'يُحفظ في حسابك ولا يراه غيرك.':'يُحفظ على هذا الجهاز.'}</p>
    <label class="f">الاسم الذي نناديك به<input id="pn" value="${esc(p.nick||store.name||'')}" autocomplete="name"></label>
    <label class="f">صفتك<select id="pr">${['',...ROLES].map(r=>`<option ${r===p.role?'selected':''} value="${esc(r)}">${r||'اختر…'}</option>`).join('')}</select></label>
@@ -504,9 +572,23 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
   case 'prep':{const id=aid(S.stage,S.aweek,S.act);let p=(store.get(id).prep||[]).slice();const i=+el.dataset.i;p=el.checked?[...new Set([...p,i])]:p.filter(x=>x!==i);store.put(id,{prep:p});render(true);break}
   case 'tmr':if(TM.run){clearInterval(TM.iv);TM.run=false}else if(TM.left>0){TM.run=true;TM.iv=setInterval(tick,1000)}document.querySelectorAll('[data-a=tmr]').forEach(b=>b.textContent=TM.run?'إيقاف':'ابدأ');break;
   case 'tmrR':clearInterval(TM.iv);TM.run=false;TM.left=TM.tot;render(true);break;
-  case 'show':layer.innerHTML=showHTML();break;
+  case 'show':SB=0;layer.innerHTML=showHTML();break;
   case 'unshow':layer.innerHTML='';render(true);break;
-  case 'sSt':S.aStage=+el.dataset.i;layer.innerHTML=showHTML();break;
+  case 'sMv':sMove(+el.dataset.d);break;
+  case 'reveal':{const sp=el.nextElementSibling;sp.hidden=false;el.remove();break}
+  case 'gt':GS.on=!GS.on;layer.innerHTML=showHTML();break;
+  case 'gp':{const i=+el.dataset.i;GS.s[i]=Math.max(0,GS.s[i]+(+el.dataset.d));const v=el.closest('.grp').querySelector('.sc');v.textContent=GS.s[i];v.classList.remove('pop');void v.offsetWidth;v.classList.add('pop');break}
+  case 'gn':GS.n=Math.max(2,Math.min(6,GS.n+(+el.dataset.d)));layer.innerHTML=showHTML();break;
+  case 'g0':GS.s=[0,0,0,0,0,0];layer.innerHTML=showHTML();break;
+  case 'cls':CL={i:0,q:0,pick:null};PZ=null;layer.innerHTML=clsHTML();clsAfter();break;
+  case 'cMv':CL.i=Math.max(0,Math.min(CLS().length-1,CL.i+(+el.dataset.d)));CL.q=0;CL.pick=null;layer.innerHTML=clsHTML();clsAfter();break;
+  case 'cGo':CL.i=+el.dataset.i;CL.q=0;CL.pick=null;layer.innerHTML=clsHTML();clsAfter();break;
+  case 'cQ':CL.q=Math.max(0,Math.min(curW().talk.length-1,CL.q+(+el.dataset.d)));CL.pick=null;layer.innerHTML=clsHTML();break;
+  case 'cPick':{const n=Math.max(2,Math.min(60,+($('#cn')?.value)||25));CLN=n;let k=0;const box=$('#pick');const iv=setInterval(()=>{box.textContent=1+Math.floor(Math.random()*n);if(++k>14){clearInterval(iv);CL.pick=box.textContent;box.classList.add('pop')}},70);break}
+  case 'cpz':{const i=+el.dataset.i;const W2=curW();if(i===PZ.got){PZ.got++;const {words}=pzWords(W2);if(PZ.got>=words.length)store.put(gid(S.track,W2.n),{puzzle:true});layer.innerHTML=clsHTML()}else{el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad')}break}
+  case 'cpzR':PZ=null;layer.innerHTML=clsHTML();break;
+  case 'cDay':{const id=gid(S.track,curW().n);const d=(store.get(id).days||[0,0,0,0,0,0,0]).slice();d[+el.dataset.i]=!d[+el.dataset.i];store.put(id,{days:d});layer.innerHTML=clsHTML();break}
+  case 'cDone':store.put(gid(S.track,curW().n),{done:true,doneAt:Date.now()});layer.innerHTML=clsHTML();confetti();break;
   case 'openL':S.letter=+el.dataset.i;if(S.view!=='letters')go('letters');else{render();scrollTo({top:0})}break;
   case 'closeL':S.letter=null;render();break;
   case 'lread':{const id='l.'+S.letter;store.put(id,{read:!store.get(id).read});render(true);break}
@@ -518,7 +600,8 @@ let noteT={};
 document.addEventListener('input',e=>{const el=e.target;const a=el.dataset?.a;if(!a)return;
   const save=()=>{if(a==='note')store.put(gid(S.track,curW().n),{[el.dataset.f]:el.value});else if(a==='anote')store.put(aid(S.stage,S.aweek,S.act),{note:el.value});else if(a==='lnote')store.put('l.'+S.letter,{note:el.value})};
   clearTimeout(noteT[el.id]);noteT[el.id]=setTimeout(save,700)});
-document.addEventListener('keydown',e=>{if(!layer.querySelector('.show'))return;if(e.key==='Escape'){layer.innerHTML='';render(true)}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const st=stagesOf(ACTS[S.stage][String(S.aweek)][S.act].steps).length;const d=e.key==='ArrowLeft'?1:-1;const n=S.aStage+d;if(n>=0&&n<st){S.aStage=n;layer.innerHTML=showHTML()}}});
+document.addEventListener('keydown',e=>{const sh=layer.querySelector('.show');if(!sh)return;if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='Escape'){layer.innerHTML='';render(true);return}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const d=e.key==='ArrowLeft'?1:-1;if(sh.classList.contains('cls')){const n=CL.i+d;if(n>=0&&n<CLS().length){CL.i=n;CL.q=0;CL.pick=null;layer.innerHTML=clsHTML();clsAfter()}}else sMove(d)}});
 addEventListener('hashchange',route);
 
 /* ===== الإقلاع ===== */
