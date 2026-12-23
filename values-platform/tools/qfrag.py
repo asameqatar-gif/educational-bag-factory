@@ -1,5 +1,6 @@
 import json,re,unicodedata
-Q=json.load(open('__import__('os').environ.get('QURAN_JSON','/tmp/w/q/package/dist/quran.json')'))
+import os
+Q=json.load(open(os.environ.get('QURAN_JSON','/tmp/w/q/package/dist/quran.json')))
 OPEN=str.maketrans({'\u065E':'\u08F1','\u0657':'\u08F0','\u0656':'\u08F2'})
 def sk(w):
     w=''.join(c for c in w if not unicodedata.combining(c) and unicodedata.category(c)[0]=='L')
